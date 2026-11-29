@@ -23,12 +23,15 @@
     <div id="card-reveal" class="card-face" hidden>
       <p>Você pensou no…</p><p id="reveal-number" class="huge">5</p>
     </div>
+    <div id="card-why" class="card-face card-bet" hidden>
+      <label for="why" class="big">Como você acha que o app descobriu o seu número?</label>
+      <textarea id="why" rows="3" maxlength="240" placeholder="Eu acho que…"></textarea>
+      <p class="hint">Escreva com as suas palavras, em uma frase. Se não quiser escrever, toque em Continuar.</p>
+    </div>
     <div id="card-bet" class="card-face card-bet" hidden>
-      <fieldset><legend class="big">Como o app descobriu o seu número?</legend>
+      <fieldset><legend class="big">Qual destas fica mais perto do que você pensou?</legend>
         <div id="bet-options" class="bet-options"></div>
       </fieldset>
-      <label for="why" class="why-label">Por quê? Escreva em uma frase.</label>
-      <textarea id="why" rows="2" maxlength="240" placeholder="Eu acho que…"></textarea>
     </div>
     <div id="card-saved" class="card-face" hidden>
       <span class="hat" aria-hidden="true">✎</span>
@@ -40,5 +43,5 @@
   <div id="confetti" aria-hidden="true"></div>
 </section>
 <p id="feedback" role="status"></p>
-<p id="privacy" class="note">Nada do que você digita é enviado. Ao recarregar a página, tudo recomeça.</p>
+<p id="privacy" class="note">Nada do que você digita é enviado. A sua aposta fica guardada só neste aparelho.</p>
 </main></body></html>
