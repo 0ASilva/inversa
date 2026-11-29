@@ -145,7 +145,7 @@ draw();}
 $('next').onclick=()=>{if(stage===3){say('E5 concluída. Explique: por que experimentar exemplos não substitui justificar a regra?');celebrate('Percurso concluído!');return;}stage=stage===0?2:stage+1;passed=false;last=null;if(stage===2)step=0;if(stage===3){/* Parte do último número testado em Investigar, limitado a 0–12 (decisão 37). */const tested=trials.filter(tr=>tr.x!=null).map(tr=>tr.x).pop();n=Math.min(12,Math.max(0,snap(tested??5)));lastChoice=n;trail=[n];swept=false;sweepTo=null;}say('');machineLeg='out';render();};
 $('back').onclick=()=>{sweepRun++;busy=false;sweeping=false;swept=false;sweepTo=null;stage=stage===2?0:Math.max(0,stage-1);passed=false;step=0;last=null;if(stage===0){reset();return;}say('');render();};$('restart').onclick=reset;
 /* Separadores como navegação (decisão 46): abrem o início do momento escolhido, se já percorrido. */
-document.querySelectorAll('nav>button').forEach(b=>b.onclick=()=>{const k=+b.dataset.go;if(k===stage||busy&&!sweeping)return;sweepRun++;busy=false;sweeping=false;swept=false;sweepTo=null;say('');if(k===0){stage=0;passed=maxStage>0;render();return;}stage=k===2?0:2;$('next').onclick();});
+document.querySelectorAll('nav>button').forEach(b=>b.onclick=()=>{const k=+b.dataset.go;if(k===stage||busy&&!sweeping)return;sweepRun++;busy=false;sweeping=false;swept=false;sweepTo=null;say('');if(k===0){stage=0;passed=phase==='done';render();return;}stage=k===2?0:2;$('next').onclick();});
 reset();
 window.InverseActivity={
  /* Ajuda de cada momento (revisão do Gemini, decisão 40). */
