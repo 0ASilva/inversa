@@ -35,6 +35,10 @@ header .brand,header>div{min-width:0}header .brand{gap:6px}
 .stage-strip button{flex:1;text-align:center;background:#f4eeff;color:#6b5b7d;font-size:13px;border-radius:10px;padding:7px;min-height:34px}.stage-strip button.active{background:#473366;color:#fff}
 #highlight{position:absolute;left:8%;right:8%;top:50%;transform:translateY(-50%);background:#fffdf5;border:2px solid #681787;border-radius:16px;padding:14px 16px;text-align:center;font-size:17px;line-height:1.35;color:#3d0f52;font-weight:650;box-shadow:0 10px 34px #24143640;z-index:4}
 #highlight b{color:#ff6633;letter-spacing:.03em}
+#highlight p{margin:0 0 10px}#highlight .nb{white-space:nowrap}
+#highlight .hl-next{width:48px;height:48px;border:0;padding:0;background:transparent;border-radius:50%;cursor:pointer;animation:layout-pulse 1.3s ease-in-out infinite}
+#highlight .hl-next img{width:100%;height:100%;display:block}
+@media(prefers-reduced-motion:reduce){#highlight .hl-next{animation:none;outline:3px solid #ff6633;outline-offset:2px}}
 #highlight.pop{animation:hl-pop .45s ease-out}
 @keyframes hl-pop{0%{transform:translateY(-50%) scale(.7);opacity:0}100%{transform:translateY(-50%) scale(1);opacity:1}}
 #confetti{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;z-index:3}
@@ -145,7 +149,7 @@ body main,body #lab-inversa-v2{min-height:0!important;height:100svh}
 <div id="explore" hidden>
 <div class="sliders-p"><span class="sl-name" aria-hidden="true">x<sub>P</sub></span><input class="form-range" id="px" type="range" min="-4" max="4" step="0.1" value="2" aria-label="Abscissa de P"><input class="form-range" id="py" type="range" min="-4" max="4" step="0.1" value="-1" aria-label="Ordenada de P"><span class="sl-name" aria-hidden="true">y<sub>P</sub></span></div>
 <p class="ask">Quais as coordenadas de P′?</p>
-<form id="pform" class="pform" autocomplete="off"><span>P′ = (</span><input id="qx" type="text" inputmode="decimal" maxlength="6" aria-label="Abscissa de P linha"><span>;</span><input id="qy" type="text" inputmode="decimal" maxlength="6" aria-label="Ordenada de P linha"><span>)</span><button type="submit" hidden></button></form>
+<form id="pform" class="pform" autocomplete="off"><span>P′ = (</span><input id="qx" type="text" inputmode="text" autocapitalize="off" maxlength="6" aria-label="Abscissa de P linha"><span>;</span><input id="qy" type="text" inputmode="text" autocapitalize="off" maxlength="6" aria-label="Ordenada de P linha"><span>)</span><button type="submit" hidden></button></form>
 </div>
 <div id="answers" class="choices" role="group" aria-label="Coordenadas do ponto simétrico" hidden>
 <button class="btn" id="answer-0"></button><button class="btn" id="answer-1"></button><button class="btn" id="answer-2"></button><button class="btn" id="answer-3"></button>
@@ -257,7 +261,8 @@ function hits(vx){const id=fn(),ok=u=>u>=(id==='pos'?0:-4)-1e-9&&u<=4+1e-9;let u
 function animate(){if(!isGeometry()||s.phase!=='ready')return;stop();s.phase='anim';s.theta=0;s.leg=0;motion='geometry';if(reduced()){s.leg=1;s.theta=Math.PI;s.phase='mark';sync();return;}running=true;sync();raf=requestAnimationFrame(tick);}
 function tick(now){if(!running)return;const dt=last?Math.min(60,now-last):0;last=now;if(motion==='geometry'){if(s.leg<1)s.leg=Math.min(1,s.leg+dt/600);else s.theta=Math.min(Math.PI,s.theta+dt*Math.PI/1900);draw();if(s.theta>=Math.PI){stop();s.phase='mark';sync();return;}}else{move(s.t+dt/850,true);if(s.t>=4){stop();sync();return;}}raf=requestAnimationFrame(tick);}
 /* Experimentar: ao marcar, comemoração e destaque de 2 s; depois o Próximo pulsa. Sem frase de retorno no pé. */
-function mark(){if(!isGeometry()||s.phase!=='mark')return;s.phase='done';if(s.recovery){sync();return;}const p=s.p,q=[p[1],p[0]];s.highlighted=false;success(`P = (${fmt(p[0])}, ${fmt(p[1])}) e P′ = (${fmt(q[0])}, ${fmt(q[1])}) são <b>SIMÉTRICOS</b> com relação à reta y = x`,()=>{s.highlighted=true;},2000);}
+/* v0.37 (decisão 47): o destaque fica fixo, com o Próximo dentro dele; "y = x" não se quebra. */
+function mark(){if(!isGeometry()||s.phase!=='mark')return;s.phase='done';if(s.recovery){sync();return;}const p=s.p,q=[p[1],p[0]],nb=t=>`<span class="nb">${t}</span>`;window.playSuccessSound?.();confetti();s.highlighted=true;showHighlight(`<p>${nb(`P = (${fmt(p[0])}, ${fmt(p[1])})`)} e ${nb(`P′ = (${fmt(q[0])}, ${fmt(q[1])})`)}<br>são <b>SIMÉTRICOS</b><br>com relação à reta ${nb('y = x')}</p><button type="button" class="hl-next layout-pulse-own" aria-label="Próximo" title="Próximo"><img alt="" src="${window.InverseIcons?.proximo||''}"></button>`);$('highlight').querySelector('.hl-next').onclick=()=>$('next').click();sync();}
 function ask(question){stop();clearTimeout(timer);busy=false;hideHighlight();s.stage='B';s.question=question;s.phase='ask';s.recovery=false;s.p=[2,-1];s.choice=null;s.wrong=false;clearFeedback();sync();}
 function recover(){s.recovery=true;s.phase='ready';s.p=[2,-1];feedback('Vamos experimentar de outro jeito.','revisit');animate();}
 function answer(i){if(busy||s.phase!=='ask'||s.recovery)return;s.choice=i;const good=i===(s.question==='number'?2:1);if(!good){recover();return;}clearFeedback();if(s.question==='number')success('Você encontrou o par!',()=>ask('symbol'));else success('Uma relação descoberta!',()=>goFn(0));}

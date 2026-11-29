@@ -35,6 +35,10 @@ header .brand,header>div{min-width:0}header .brand{gap:6px}
 .stage-strip button{flex:1;text-align:center;background:#f4eeff;color:#6b5b7d;font-size:13px;border-radius:10px;padding:7px;min-height:34px}.stage-strip button.active{background:#473366;color:#fff}
 #highlight{position:absolute;left:8%;right:8%;top:50%;transform:translateY(-50%);background:#fffdf5;border:2px solid #681787;border-radius:16px;padding:14px 16px;text-align:center;font-size:17px;line-height:1.35;color:#3d0f52;font-weight:650;box-shadow:0 10px 34px #24143640;z-index:4}
 #highlight b{color:#ff6633;letter-spacing:.03em}
+#highlight p{margin:0 0 10px}#highlight .nb{white-space:nowrap}
+#highlight .hl-next{width:48px;height:48px;border:0;padding:0;background:transparent;border-radius:50%;cursor:pointer;animation:layout-pulse 1.3s ease-in-out infinite}
+#highlight .hl-next img{width:100%;height:100%;display:block}
+@media(prefers-reduced-motion:reduce){#highlight .hl-next{animation:none;outline:3px solid #ff6633;outline-offset:2px}}
 #highlight.pop{animation:hl-pop .45s ease-out}
 @keyframes hl-pop{0%{transform:translateY(-50%) scale(.7);opacity:0}100%{transform:translateY(-50%) scale(1);opacity:1}}
 #confetti{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;z-index:3}
