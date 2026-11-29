@@ -12,3 +12,8 @@ Atualização 23/11/2026: controles laranja com texto branco; acertos e sucessos
 ## Layout comum v0.33 — 26/11/2026
 
 Cabeçalho e rodapé agora usam layout.js, layout.css e icons.js. A lógica expõe window.InverseActivity para os controles contextuais. Ver ../layout-geral/README.md. Recompilar pelo script ../manutencao/recompilar-pilotos.py; não usar montagens antigas que omitam esses arquivos. Animações e regra matemática preservadas.
+
+
+## v0.36 — 29/11/2026 (decisões 43 a 45)
+
+Reescrito o app.js: Experimentar com destaque de 2 s e confete; Investigar com P′ digitado, reflexão (diálogo #reflection com Próximo local), duas perguntas e as quatro funções percorridas pelo Próximo, com o Teste da reta vertical sobre a curva refletida. A animação do segmento e a regra matemática foram preservadas.

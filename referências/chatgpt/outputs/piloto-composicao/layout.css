@@ -54,3 +54,15 @@ body[data-activity='5'] .layout-footer{order:2;margin-top:0!important}
 
 /* v0.35: em telas baixas o enunciado do E6 não encolhe sob a imagem (antes ficava coberto em 320 px). */
 body[data-activity='6'] #prompt{flex-shrink:0}
+
+/* v0.36 (29/11/2026): contador e linha laranja na borda do cabeçalho; pé dos diálogos de fechamento. */
+.layout-progress{position:absolute;left:0;bottom:0;height:4px;width:0;background:#ff914d;border-radius:0 3px 3px 0;transition:width .35s ease;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.layout-progress{transition:none}}
+dialog .dialog-footer{margin-top:14px!important;padding:0!important;justify-content:space-between}
+dialog .dialog-footer form{display:contents}
+.layout-footer .layout-new.layout-swap{flex:1 1 auto;max-width:200px;color:#681787;white-space:nowrap}
+/* A tela ocupa a altura real do celular: sem altura mínima fixa, os botões do pé não exigem rolagem quando há espaço. */
+body main,body #lab-inversa-v2{min-height:0!important;height:100svh}
+/* Separadores dos momentos como botões de navegação. */
+.stage-strip>button,nav>button{cursor:pointer;border:0;font:inherit}
+.stage-strip>button:disabled,nav>button:disabled{opacity:.5;cursor:default}
