@@ -25,6 +25,9 @@ $('next').onclick=()=>{message('');if(step<2)step++;else if(topic<3){topic++;ste
 window.InverseActivity={
  help:'Retome as experiências, registre sua percepção e escreva o que descobriu. As reflexões não são julgadas automaticamente. Você pode voltar para rever o que escreveu.',
  sources:['#back','#next'],
+ tabs:'nav [data-topic]',
+ /* Minibarra: três telas em cada experiência retomada. */
+ progress:()=>[0,1,2,3].map(i=>[3,i<topic?3:i===topic?step+1:0]),
  state:()=>({atStart:topic===0&&step===0,busy:false,primary:null,retry:false,next:true,terminal:false}),
  next:()=>$('next').click(),back:()=>$('back').click(),
  reset:()=>{records.forEach(r=>Object.assign(r,{checked:false,confidence:'',note:'',revised:false,explanation:'',oral:false}));topic=0;step=0;reveal=false;motion=true;message('');render();}

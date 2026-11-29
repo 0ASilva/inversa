@@ -22,8 +22,8 @@ function slider(){const l=document.createElement('label');l.id='rel-label';l.tex
  i.disabled=busy;l.append(i);return l;}
 /* Atualiza os textos que acompanham o controle, sem reconstruir o painel (reconstruir interromperia o arraste). */
 function liveRel(){const l=$('rel-label');if(l)l.firstChild.textContent=`Número de entrada: ${fmt(n)}`;const r=$('rel-range');if(r&&+r.value!==n)r.value=n;const c=$('rel-chain');if(c)c.replaceWith(chain());}
-function chain(){const e=document.createElement('div');e.id='rel-chain';e.className='rel-chain';e.setAttribute('aria-label',`${fmt(n)}, pela f, vai a ${fmt((n+2)/5)}; pela f inversa, volta a ${fmt(n)}`);
- e.innerHTML=`<span>${fmt(n)}</span><span class="rel-arrow"><i class="math">f</i>→</span><span>${fmt((n+2)/5)}</span><span class="rel-arrow"><i class="math">f<sup>−1</sup></i>→</span><span>${fmt(n)}</span>`;return e;}
+function chain(){const e=document.createElement('div');e.id='rel-chain';e.className='rel-chain';e.setAttribute('aria-label',`entrada ${fmt(n)}, pela f, vai a ${fmt((n+2)/5)}; pela f inversa, volta a ${fmt(n)}, saída`);
+ e.innerHTML=`<span class="rel-word">entrada:</span><span>${fmt(n)}</span><span class="rel-arrow"><i class="math">f</i>→</span><span>${fmt((n+2)/5)}</span><span class="rel-arrow"><i class="math">f<sup>−1</sup></i>→</span><span>${fmt(n)}</span><span class="rel-word">:saída</span>`;return e;}
 async function sweep(){if(busy)return;busy=true;sweeping=true;swept=true;const run=++sweepRun,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,dur=reduce?0:4000,start=performance.now();render();
  await new Promise(done=>{function frame(now){if(run!==sweepRun)return done();const t=dur?Math.min(1,(now-start)/dur):1;sweepTo=12*t;n=snap(sweepTo);liveRel();draw();if(t<1)requestAnimationFrame(frame);else done();}requestAnimationFrame(frame);});
  if(run!==sweepRun)return;n=12;sweepTo=12;busy=false;sweeping=false;render();}
@@ -132,7 +132,7 @@ function buildJourney(p){
   p.append(instruction(phase==='wrong'?'As operações não desfizeram a ida. Toque em Refazer.':plan.length===0?'Escolha a primeira operação da volta (estação da direita).':'Agora a segunda operação (estação da esquerda).',phase==='choose'?'highlight':''));
   const choices=document.createElement('div');choices.className='cards';for(const op of Object.keys(ops)){const b=button(op,()=>choose(op));b.disabled=busy||phase!=='choose'||plan.length>=2;choices.append(b);}p.append(choices);}
 }
-function render(){const visible=[0,2,3];document.querySelectorAll('nav span').forEach((e,i)=>e.classList.toggle('active',visible[i]===stage));
+function render(){const visible=[0,2,3];document.querySelectorAll('nav>span').forEach((e,i)=>e.classList.toggle('active',visible[i]===stage));
  $('title').textContent=['Ida e volta da máquina','','Por que a entrada é recuperada?','Que gráfico esse percurso produz?'][stage];
  $('task').textContent=['','','Acompanhe a composição e identifique as ações que se desfazem.','Mova a entrada. Cada ponto relaciona a entrada do percurso à saída final.'][stage];$('task').hidden=stage===0||stage===3;
  $('next').hidden=!passed;$('next').disabled=busy;$('back').hidden=stage===0;$('back').disabled=busy&&!sweeping;$('restart').disabled=busy&&!sweeping;const p=$('panel');p.replaceChildren();
@@ -151,6 +151,9 @@ window.InverseActivity={
   'Acompanhe a composição: a máquina soma 2 e depois divide por 5. Em cada pergunta, escolha a operação que desfaz a etapa indicada. Ao final, veja por que qualquer entrada é recuperada.',
   'Arraste o controle e solte: cada vez que você solta, o gráfico marca o ponto (entrada; saída final). Toque em Varrer para ver o percurso de 0 a 12 de uma vez. Depois responda o que acontece com a saída em relação à entrada.'][stage];},
  sources:['#next','#back','#restart'],
+ tabs:'nav>span',
+ /* Minibarra: Investigar 2 (números), Explicar 2 (perguntas), Relacionar 1. */
+ progress:()=>[[2,stage===0?t+1:2],[2,stage<2?0:stage===2?Math.min(2,step+1):2],[1,stage===3?1:0]],
  state:()=>({atStart:stage===0,busy:busy&&!sweeping,primary:stage===0&&phase==='input'?{label:'Ir',disabled:busy||!Number.isFinite(parse(inputText))}:null,retry:stage===0&&phase==='wrong'&&!busy,next:!busy&&passed,nextPulse:passed&&stage===0,terminal:stage===3&&passed,nextLabel:'Próximo'}),
  primary:go,next:()=>$('next').click(),back:()=>$('back').click(),reset,retry:redo
 };

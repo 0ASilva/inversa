@@ -50,6 +50,9 @@
 .rel-formula{text-align:center;font-size:17px;line-height:2.2;color:#000;font-family:'Latin Modern Math','STIX Two Math','Cambria Math','Times New Roman',Georgia,serif}
 .rel-formula sup{font-size:10px}
 .frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin:0 1px}.frac>span:first-child{border-bottom:1.3px solid currentColor;padding:0 2px}
+
+/* v0.36: palavras entrada e saída na linha x → f(x) → x. */
+.rel-word{font-weight:500;font-size:15px;color:#473366}
 </style><style>/* Author-supplied icon artwork is never recolored or redrawn. */
 body{margin:0;background:#f4eeff!important;color:#241436;font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
 body main,body #lab-inversa-v2{box-sizing:border-box;max-width:640px;width:100%;margin:0 auto;padding:0 12px 10px;display:flex;flex-direction:column;gap:8px;height:100svh;min-height:100svh;background:#fffdf5;position:relative}
@@ -106,6 +109,16 @@ body[data-activity='5'] .layout-footer{order:2;margin-top:0!important}
 
 /* v0.35: em telas baixas o enunciado do E6 não encolhe sob a imagem (antes ficava coberto em 320 px). */
 body[data-activity='6'] #prompt{flex-shrink:0}
+
+/* v0.36 (29/11/2026): minibarra de progresso sob o nome de cada momento; pé dos diálogos de fechamento. */
+.minibar{display:flex;gap:4px;width:100%;margin-top:3px;pointer-events:none}
+.minibar i{flex:1;height:3px;border-radius:1px;background:#d9cfe8}
+.minibar i.on{background:#473366}
+[aria-current=step] .minibar i,[aria-current=true] .minibar i,.active .minibar i{background:#6f6a63}
+[aria-current=step] .minibar i.on,[aria-current=true] .minibar i.on,.active .minibar i.on{background:#fff}
+dialog .dialog-footer{margin-top:14px!important;padding:0!important;justify-content:space-between}
+dialog .dialog-footer form{display:contents}
+:has(>.minibar){display:flex!important;flex-direction:column;align-items:center;justify-content:center}
 </style></head><body data-activity="5"><main><header class="layout-header"><button id="layout-menu" type="button" aria-label="Abrir etapas" title="Etapas"></button><p class="layout-author"><strong>Inversa</strong><span>Prof. André Silva - v.01</span></p><button id="help" type="button" aria-label="Ajuda" title="Ajuda"></button><button id="sound-toggle" type="button" aria-label="Silenciar som das comemorações" aria-pressed="true" title="Som"></button></header><nav aria-label="Momentos"><span>Investigar</span><span>Explicar</span><span>Relacionar</span></nav><h2 id="title"></h2><p id="task"></p><section class="scene"><svg id="visual" viewBox="0 0 400 220" role="img" aria-label="Percurso pelas duas máquinas"></svg><div id="party" hidden>✦ Boa descoberta! ✦</div></section><div id="panel"></div><p id="feedback" role="status" aria-live="polite"></p><footer><button id="back">Voltar</button><button id="next" class="advance" hidden>Continuar</button><button id="restart">Recomeçar</button></footer></main><script>/* Comemoração curta, gerada localmente. Sem arquivos externos ou persistência. */
 (()=>{'use strict';let context,muted=false;
 const button=document.getElementById('sound-toggle');
@@ -156,8 +169,8 @@ function slider(){const l=document.createElement('label');l.id='rel-label';l.tex
  i.disabled=busy;l.append(i);return l;}
 /* Atualiza os textos que acompanham o controle, sem reconstruir o painel (reconstruir interromperia o arraste). */
 function liveRel(){const l=$('rel-label');if(l)l.firstChild.textContent=`Número de entrada: ${fmt(n)}`;const r=$('rel-range');if(r&&+r.value!==n)r.value=n;const c=$('rel-chain');if(c)c.replaceWith(chain());}
-function chain(){const e=document.createElement('div');e.id='rel-chain';e.className='rel-chain';e.setAttribute('aria-label',`${fmt(n)}, pela f, vai a ${fmt((n+2)/5)}; pela f inversa, volta a ${fmt(n)}`);
- e.innerHTML=`<span>${fmt(n)}</span><span class="rel-arrow"><i class="math">f</i>→</span><span>${fmt((n+2)/5)}</span><span class="rel-arrow"><i class="math">f<sup>−1</sup></i>→</span><span>${fmt(n)}</span>`;return e;}
+function chain(){const e=document.createElement('div');e.id='rel-chain';e.className='rel-chain';e.setAttribute('aria-label',`entrada ${fmt(n)}, pela f, vai a ${fmt((n+2)/5)}; pela f inversa, volta a ${fmt(n)}, saída`);
+ e.innerHTML=`<span class="rel-word">entrada:</span><span>${fmt(n)}</span><span class="rel-arrow"><i class="math">f</i>→</span><span>${fmt((n+2)/5)}</span><span class="rel-arrow"><i class="math">f<sup>−1</sup></i>→</span><span>${fmt(n)}</span><span class="rel-word">:saída</span>`;return e;}
 async function sweep(){if(busy)return;busy=true;sweeping=true;swept=true;const run=++sweepRun,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,dur=reduce?0:4000,start=performance.now();render();
  await new Promise(done=>{function frame(now){if(run!==sweepRun)return done();const t=dur?Math.min(1,(now-start)/dur):1;sweepTo=12*t;n=snap(sweepTo);liveRel();draw();if(t<1)requestAnimationFrame(frame);else done();}requestAnimationFrame(frame);});
  if(run!==sweepRun)return;n=12;sweepTo=12;busy=false;sweeping=false;render();}
@@ -266,7 +279,7 @@ function buildJourney(p){
   p.append(instruction(phase==='wrong'?'As operações não desfizeram a ida. Toque em Refazer.':plan.length===0?'Escolha a primeira operação da volta (estação da direita).':'Agora a segunda operação (estação da esquerda).',phase==='choose'?'highlight':''));
   const choices=document.createElement('div');choices.className='cards';for(const op of Object.keys(ops)){const b=button(op,()=>choose(op));b.disabled=busy||phase!=='choose'||plan.length>=2;choices.append(b);}p.append(choices);}
 }
-function render(){const visible=[0,2,3];document.querySelectorAll('nav span').forEach((e,i)=>e.classList.toggle('active',visible[i]===stage));
+function render(){const visible=[0,2,3];document.querySelectorAll('nav>span').forEach((e,i)=>e.classList.toggle('active',visible[i]===stage));
  $('title').textContent=['Ida e volta da máquina','','Por que a entrada é recuperada?','Que gráfico esse percurso produz?'][stage];
  $('task').textContent=['','','Acompanhe a composição e identifique as ações que se desfazem.','Mova a entrada. Cada ponto relaciona a entrada do percurso à saída final.'][stage];$('task').hidden=stage===0||stage===3;
  $('next').hidden=!passed;$('next').disabled=busy;$('back').hidden=stage===0;$('back').disabled=busy&&!sweeping;$('restart').disabled=busy&&!sweeping;const p=$('panel');p.replaceChildren();
@@ -285,6 +298,9 @@ window.InverseActivity={
   'Acompanhe a composição: a máquina soma 2 e depois divide por 5. Em cada pergunta, escolha a operação que desfaz a etapa indicada. Ao final, veja por que qualquer entrada é recuperada.',
   'Arraste o controle e solte: cada vez que você solta, o gráfico marca o ponto (entrada; saída final). Toque em Varrer para ver o percurso de 0 a 12 de uma vez. Depois responda o que acontece com a saída em relação à entrada.'][stage];},
  sources:['#next','#back','#restart'],
+ tabs:'nav>span',
+ /* Minibarra: Investigar 2 (números), Explicar 2 (perguntas), Relacionar 1. */
+ progress:()=>[[2,stage===0?t+1:2],[2,stage<2?0:stage===2?Math.min(2,step+1):2],[1,stage===3?1:0]],
  state:()=>({atStart:stage===0,busy:busy&&!sweeping,primary:stage===0&&phase==='input'?{label:'Ir',disabled:busy||!Number.isFinite(parse(inputText))}:null,retry:stage===0&&phase==='wrong'&&!busy,next:!busy&&passed,nextPulse:passed&&stage===0,terminal:stage===3&&passed,nextLabel:'Próximo'}),
  primary:go,next:()=>$('next').click(),back:()=>$('back').click(),reset,retry:redo
 };
@@ -307,10 +323,12 @@ if(!$('help').onclick)$('help').onclick=()=>showHelp();
 function soundIcon(){setImage($('sound-toggle'),window.inverseSoundEnabled===false?'sem-som':'som');}
 window.addEventListener('inverse:sound',()=>{soundIcon();if(embedded)parent.postMessage({type:'inverse:sound',enabled:window.inverseSoundEnabled},'*');});
 window.addEventListener('message',e=>{if(e.source===parent&&e.data?.type==='inverse:sound-sync'){window.setInverseSound?.(e.data.enabled,false);soundIcon();}});
-function refresh(){const s=api.state();back.disabled=!!s.busy;fresh.disabled=!!s.busy;retry.hidden=!s.retry;retry.disabled=!!s.busy;primary.hidden=!s.primary;if(s.primary){if(primary.textContent!==s.primary.label)primary.textContent=s.primary.label;primary.disabled=!!s.primary.disabled;}next.hidden=!s.next;next.classList.toggle('layout-pulse',!!s.nextPulse&&!s.busy);retry.classList.toggle('layout-pulse',!!s.retry);next.disabled=!!s.busy||!!s.nextDisabled;if(s.next){const label=s.nextLabel||'Próximo';next.title=label;next.setAttribute('aria-label',label);}soundIcon();for(const selector of api.sources||[]){document.querySelectorAll(selector).forEach(e=>{if(!e.hasAttribute('data-layout-source'))e.setAttribute('data-layout-source','');});}}
+/* Minibarra de progresso (29/11/2026): um traço por tela do momento; os já vistos e o atual ficam acesos. */
+function miniBars(){if(!api.tabs||!api.progress)return;const tabs=[...document.querySelectorAll(api.tabs)].filter(t=>!t.closest('.minibar')),list=api.progress();tabs.forEach((tab,i)=>{const [total,lit]=list[i]||[0,0];let bar=tab.querySelector('.minibar');if(!total){bar?.remove();return;}if(!bar||bar.children.length!==total){bar?.remove();bar=document.createElement('span');bar.className='minibar';bar.setAttribute('aria-hidden','true');for(let k=0;k<total;k++)bar.append(document.createElement('i'));tab.append(bar);}[...bar.children].forEach((e,k)=>e.classList.toggle('on',k<lit));tab.setAttribute('aria-label',`${tab.firstChild?.textContent?.trim()||''}: ${Math.min(lit,total)} de ${total}`);});}
+function refresh(){const s=api.state();miniBars();back.disabled=!!s.busy;fresh.disabled=!!s.busy;retry.hidden=!s.retry;retry.disabled=!!s.busy;primary.hidden=!s.primary;if(s.primary){if(primary.textContent!==s.primary.label)primary.textContent=s.primary.label;primary.disabled=!!s.primary.disabled;}next.hidden=!s.next;next.classList.toggle('layout-pulse',!!s.nextPulse&&!s.busy);retry.classList.toggle('layout-pulse',!!s.retry);next.disabled=!!s.busy||!!s.nextDisabled;if(s.next){const label=s.nextLabel||'Próximo';next.title=label;next.setAttribute('aria-label',label);}soundIcon();for(const selector of api.sources||[]){document.querySelectorAll(selector).forEach(e=>{if(!e.hasAttribute('data-layout-source'))e.setAttribute('data-layout-source','');});}}
 back.onclick=()=>{if(api.state().atStart)send(-1);else api.back();refresh();};primary.onclick=()=>{api.primary();refresh();};fresh.onclick=()=>{root.querySelectorAll('dialog[open]').forEach(d=>d.close());api.reset();refresh();};retry.onclick=()=>{api.retry();refresh();};next.onclick=()=>{if(api.state().terminal)send(1);else api.next();refresh();};
 /* Diálogos de fechamento. Com .dialog-footer (E3, v0.36), os botões ficam lado a lado no pé, com os ícones do rodapé. */
-for(const d of document.querySelectorAll('#finish,#reflection')){const bar=d.querySelector('.dialog-footer');let b;if(bar){bar.querySelectorAll('[data-layout-icon]').forEach(e=>setImage(e,e.dataset.layoutIcon));b=iconButton('dialog-next-'+d.id,'Próximo','proximo');bar.append(b);}else{b=document.createElement('button');b.type='button';b.className='layout-primary';b.textContent='Próximo';d.append(b);}b.onclick=()=>{d.close();send(1);};}
+for(const d of document.querySelectorAll('#finish,#reflection')){const bar=d.querySelector('.dialog-footer');let b;if(bar){bar.querySelectorAll('[data-layout-icon]').forEach(e=>setImage(e,e.dataset.layoutIcon));b=iconButton('dialog-next-'+d.id,'Próximo','proximo');bar.append(b);}else{b=document.createElement('button');b.type='button';b.className='layout-primary';b.textContent='Próximo';d.append(b);}b.onclick=d.hasAttribute('data-local-next')?()=>{d.close();api.next();refresh();}:()=>{d.close();send(1);};}
 let queued=false;const observer=new MutationObserver(records=>{if(!records.some(r=>!r.target.closest?.('svg,.layout-footer,.layout-header,.layout-dialog')))return;if(queued)return;queued=true;queueMicrotask(()=>{queued=false;refresh();});});observer.observe(root,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','disabled','aria-current','aria-pressed']});
 /* Retractable header: hides when the student scrolls down; returns only when pulled (scroll up, swipe down at the top, or tap the handle). */
 const header=document.querySelector('.layout-header');let showHeader=()=>{};

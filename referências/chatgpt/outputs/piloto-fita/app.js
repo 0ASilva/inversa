@@ -45,6 +45,9 @@ $('restart').onclick=reset;$('again').onclick=()=>{$('finish').close();reset();}
 window.InverseActivity={
  help:'Arraste e solte o controle para escolher um comprimento e observe as estações DIVIDIR e SOMAR. Nas outras abas, represente e desfaça o processo. Refazer aparece quando uma escolha não confere e limpa a tentativa.',
  sources:['#run','#pause','#replay','#next','#back','#restart','#check'],
+ tabs:'.progress [data-stage]',
+ /* Minibarra: Experimentar 1, Representar 2, Desfazer 2, Generalizar 4 traços. */
+ progress:()=>{const cur=[0,1,s.card+1,Math.min(2,s.inv+1),s.alg+1];return [1,2,2,4].map((n,i)=>[n,i+1<s.stage?n:i+1===s.stage?cur[i+1]:0]);},
  state:()=>({atStart:s.stage===1,busy:busy||running,primary:s.stage===1?{label:running?(paused?'Retomar':'Pausar'):'Ir',disabled:busy}:s.stage===4?{label:'Conferir',disabled:busy||s.algCorrect}:null,retry:s.stage>1&&!!s.wrong,next:!$('next').hidden,terminal:s.finished}),
  primary:()=>s.stage===4?$('algebra-form').requestSubmit():$(running?'pause':'run').click(),
  next:()=>$('next').click(),back:()=>$('back').click(),reset,

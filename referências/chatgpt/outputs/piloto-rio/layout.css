@@ -54,3 +54,13 @@ body[data-activity='5'] .layout-footer{order:2;margin-top:0!important}
 
 /* v0.35: em telas baixas o enunciado do E6 não encolhe sob a imagem (antes ficava coberto em 320 px). */
 body[data-activity='6'] #prompt{flex-shrink:0}
+
+/* v0.36 (29/11/2026): minibarra de progresso sob o nome de cada momento; pé dos diálogos de fechamento. */
+.minibar{display:flex;gap:4px;width:100%;margin-top:3px;pointer-events:none}
+.minibar i{flex:1;height:3px;border-radius:1px;background:#d9cfe8}
+.minibar i.on{background:#473366}
+[aria-current=step] .minibar i,[aria-current=true] .minibar i,.active .minibar i{background:#6f6a63}
+[aria-current=step] .minibar i.on,[aria-current=true] .minibar i.on,.active .minibar i.on{background:#fff}
+dialog .dialog-footer{margin-top:14px!important;padding:0!important;justify-content:space-between}
+dialog .dialog-footer form{display:contents}
+:has(>.minibar){display:flex!important;flex-direction:column;align-items:center;justify-content:center}
