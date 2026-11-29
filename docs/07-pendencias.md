@@ -89,7 +89,8 @@ A descrição do E2 em `00` foi atualizada a partir dos textos do código v0.33 
 
 ## P10. Integrações e textos pendentes do piloto
 
-- **E2:** ~~integrar a nova animação do Rio~~ feito em 27/11/2026 (decisão 27): só a cena foi trocada. Falta conferir no celular, pelo link do GitHub Pages, a velocidade dos saltos e o peso das imagens (cerca de 2,6 MB).
+- **E2:** ~~integrar a nova animação do Rio~~ feito em 27/11/2026 (decisão 27): só a cena foi trocada. Peso das imagens reduzido de 2,6 MB para 0,54 MB em 29/11/2026 (decisão 50), sem diferença visível no celular, segundo o professor. Falta conferir a velocidade dos saltos.
+- **E2, para o futuro (não é para agora):** ainda aparece, por um instante, o aviso "Carregando o rio…" ao entrar no Rio. O professor não vê problema, mas pediu para reestudar um modo de evitá-lo. Caminho provável: começar a baixar as imagens do Rio já na tela de apresentação, enquanto o estudante lê; num app instalável (P8), elas ficariam guardadas no aparelho.
 - **E3:** reescrever as instruções do momento Desfazer para dizer que se trata de reconstruir o comprimento de entrada.
 - **E3, E4 e E6:** ~~integrar as novas imagens~~ feito em 27/11/2026 (decisão 28). A imagem nova é do E3 (máquina de fitas), não do E6; o E6 retoma as imagens novas de E2 a E5.
 - **E3:** ~~os textos de ajuda e de retorno ainda falam em cortar e acrescentar~~ feito em 28/11/2026 (decisão 41): passam a DIVIDIR e SOMAR; na volta, SUBTRAIR e MULTIPLICAR POR 2. Confirmados "Multiplicar por 2" e a faixa de 2 a 12 cm (decisão 42). Observar no próximo teste se o avanço automático tira o tempo de olhar a fita reconstruída.

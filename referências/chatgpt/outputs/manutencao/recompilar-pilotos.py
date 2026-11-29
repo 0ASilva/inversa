@@ -20,7 +20,10 @@ app=repo/'app'
 if app.is_dir():
  for f in ['README.md','build.py','index.html','shell.html']:shutil.copy2(out/'piloto-integrado'/f,app/f)
  for f in (out/'piloto-integrado/etapas').glob('*.html'):shutil.copy2(f,app/'etapas'/f.name)
+ # Imagens do Rio: usa as versoes leves (assets-web, ~0,5 MB) se existirem;
+ # os originais em alta (assets, ~2,6 MB) ficam como matriz para edicao.
  rio=next(repo.glob('refer*'))/'Elementos visuais/rio-pedras/assets'
+ if (rio.parent/'assets-web').is_dir():rio=rio.parent/'assets-web'
  dest=app/'rio/assets';dest.mkdir(parents=True,exist_ok=True)
  for f in rio.iterdir():
   if f.suffix=='.png':shutil.copy2(f,dest/f.name)
