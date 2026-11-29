@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#473366"><title>Inversão · Abertura: a mágica do número</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"><script src="success-audio.js" defer></script><script src="app.js" defer></script><link rel="stylesheet" href="layout.css"><script src="icons.js" defer></script><script src="layout.js" defer></script></head>
+<body data-activity="1"><main class="app">
+<header class="layout-header"><button id="layout-menu" type="button" aria-label="Abrir etapas" title="Etapas"></button><p class="layout-author"><strong>Inversa</strong><span>Prof. André Silva - v.01</span></p><button id="help" type="button" aria-label="Ajuda" title="Ajuda"></button><button id="sound-toggle" type="button" aria-label="Silenciar som das comemorações" aria-pressed="true" title="Som"></button></header>
+<div class="heading"><span id="eyebrow">ABERTURA · A MÁGICA DO NÚMERO</span><h2 id="question">Pense em um número inteiro de 1 a 10.</h2></div>
+
+<section class="stage" aria-live="polite">
+  <div id="card" class="card">
+    <div id="card-think" class="card-face"><span class="hat" aria-hidden="true">✦</span><p class="big">Guarde o número em segredo.</p><p>Não escreva em lugar nenhum. O app vai tentar descobrir qual é.</p></div>
+    <div id="card-ops" class="card-face" hidden>
+      <ol class="ops">
+        <li id="op1"><span class="chip">× 3</span><span class="op-text">Multiplique seu número por 3.</span></li>
+        <li id="op2"><span class="chip">+ 7</span><span class="op-text">Some 7 ao resultado.</span></li>
+      </ol>
+      <p class="hint">Pode usar a calculadora.</p>
+    </div>
+    <div id="card-type" class="card-face" hidden>
+      <label for="result" class="big">Qual foi o resultado?</label>
+      <input id="result" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="go" aria-describedby="result-hint" placeholder="digite aqui">
+      <p id="result-hint" class="hint">O app vai descobrir o número que você pensou.</p>
+    </div>
+    <div id="card-reveal" class="card-face" hidden>
+      <p>Você pensou no…</p><p id="reveal-number" class="huge">5</p>
+    </div>
+    <div id="card-bet" class="card-face card-bet" hidden>
+      <fieldset><legend class="big">Como o app descobriu o seu número?</legend>
+        <div id="bet-options" class="bet-options"></div>
+      </fieldset>
+      <label for="why" class="why-label">Por quê? Escreva em uma frase.</label>
+      <textarea id="why" rows="2" maxlength="240" placeholder="Eu acho que…"></textarea>
+    </div>
+    <div id="card-saved" class="card-face" hidden>
+      <span class="hat" aria-hidden="true">✎</span>
+      <p class="big">Aposta guardada no seu caderno.</p>
+      <p id="saved-summary" class="saved-summary"></p>
+      <p>No fim do percurso, ela volta para você. Agora, siga para o Rio.</p>
+    </div>
+  </div>
+  <div id="confetti" aria-hidden="true"></div>
+</section>
+<p id="feedback" role="status"></p>
+<p id="privacy" class="note">Nada do que você digita é enviado. Ao recarregar a página, tudo recomeça.</p>
+</main></body></html>

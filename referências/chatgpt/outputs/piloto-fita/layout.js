@@ -1,8 +1,8 @@
 /* Shared layout. Activity logic supplies explicit actions; no inferred completion. */
 (()=>{'use strict';const $=id=>document.getElementById(id),api=window.InverseActivity;if(!api)return;const root=document.querySelector('main')||$('lab-inversa-v2'),number=+document.body.dataset.activity;
-const embedded=parent!==window,names=['Apresentação','Rio','Máquina de fitas','Laboratório gráfico','Composição','Diário de descobertas'];
-const filenames=['piloto-completo-ate-e6','piloto-rio','piloto-fita','piloto-laboratorio','piloto-composicao','piloto-diario'];
-function navigate(n){if(embedded){parent.postMessage({type:'inverse:go',stage:n},'*');return;}if(n===7){showHelp('Você concluiu o percurso disponível. Pode retomar as atividades pelo menu.');return;}const modular=location.pathname.endsWith('/index.html');location.href=modular?(n===1?'../piloto-completo-ate-e6.html':'../'+filenames[n-1]+'/index.html'):filenames[n-1]+'.html';}
+const embedded=parent!==window,names=['Abertura','Rio','Máquina de fitas','Laboratório gráfico','Composição','Diário de descobertas'];
+const filenames=['piloto-abertura','piloto-rio','piloto-fita','piloto-laboratorio','piloto-composicao','piloto-diario'];
+function navigate(n){if(embedded){parent.postMessage({type:'inverse:go',stage:n},'*');return;}if(n===7){showHelp('Você concluiu o percurso disponível. Pode retomar as atividades pelo menu.');return;}const modular=location.pathname.endsWith('/index.html');location.href=modular?'../'+filenames[n-1]+'/index.html':filenames[n-1]+'.html';}
 function send(direction){navigate(number+direction);}
 function setImage(button,name){if(button.dataset.icon===name)return;button.dataset.icon=name;button.replaceChildren();const img=document.createElement('img');img.src=window.InverseIcons[name];img.alt='';img.draggable=false;button.append(img);}
 function iconButton(id,label,icon){const b=document.createElement('button');b.type='button';b.id=id;b.className='layout-icon';b.setAttribute('aria-label',label);b.title=label;setImage(b,icon);return b;}
