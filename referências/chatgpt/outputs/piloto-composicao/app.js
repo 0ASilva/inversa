@@ -4,7 +4,7 @@
 /* v0.35 (28/11/2026, SVGs "E5 explicação" e "E5 Relacionar"): Explicar ganha o esquema x → y → x; Relacionar ganha o plano novo,
    controle de 0 a 12 em passos de STEP, Varrer e, após a resposta, tabela e fórmula. O botão de ordem saiu. */
 const EX=7.2,STEP=0.1,TABLE=[1,2,3],snap=v=>Math.round(v/STEP)*STEP,pair=v=>`(${fmt(v)}; ${fmt(v)})`;
-let swept=false,sweepTo=null,sweepRun=0,sweeping=false,lastChoice=5;
+let maxStage=0,swept=false,sweepTo=null,sweepRun=0,sweeping=false,lastChoice=5;
 let stage=0,n=10,plan=[],step=0,passed=false,busy=false,reverse=false,trail=[],timer,token=0,last=null,machineLeg='out',boxPosition=0,boxValue=null,emerging=false,expressionVisible=false;
 let trials=[],t=0,phase='input',inputText='',lastResult='';
 const blank=()=>({x:null,out:[null,null,null],back:[null,null,null],status:'input'});
@@ -12,7 +12,7 @@ const say=m=>$('feedback').textContent=m;
 const SECOND='Agora teste um número não inteiro, como −3,5 ou 1/3. A volta ainda recupera a entrada?';
 function celebrate(m){window.playSuccessSound?.();$('party').textContent='✦ '+m+' ✦';$('party').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('party').hidden=true,1300);}
 function parse(text){const c=text.trim().replace(/\s+/g,'').replace(/[−–]/g,'-').replace(/,/g,'.');if(/^-?(\d+(\.\d*)?|\.\d+)$/.test(c))return Number(c);const f=c.match(/^(-?)(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/);if(f&&Number(f[3])!==0)return (f[1]?-1:1)*Number(f[2])/Number(f[3]);return NaN;}
-function reset(){token++;sweepRun++;sweeping=false;swept=false;sweepTo=null;busy=false;stage=0;plan=[];step=0;passed=false;reverse=false;trail=[];last=null;clearTimeout(timer);$('party').hidden=true;trials=[blank()];t=0;startInput();}
+function reset(){maxStage=0;token++;sweepRun++;sweeping=false;swept=false;sweepTo=null;busy=false;stage=0;plan=[];step=0;passed=false;reverse=false;trail=[];last=null;clearTimeout(timer);$('party').hidden=true;trials=[blank()];t=0;startInput();}
 function startInput(){phase='input';machineLeg='out';expressionVisible=false;inputText='';boxPosition=0;boxValue=null;lastResult='';say('');render();setTimeout(()=>$('entry')?.focus({preventScroll:true}),60);}
 function button(text,fn,cls=''){const b=document.createElement('button');b.textContent=text;b.className=cls;b.onclick=fn;b.disabled=busy;return b;}
 function row(){const e=document.createElement('div');e.className='row';return e;}
@@ -132,7 +132,7 @@ function buildJourney(p){
   p.append(instruction(phase==='wrong'?'As operações não desfizeram a ida. Toque em Refazer.':plan.length===0?'Escolha a primeira operação da volta (estação da direita).':'Agora a segunda operação (estação da esquerda).',phase==='choose'?'highlight':''));
   const choices=document.createElement('div');choices.className='cards';for(const op of Object.keys(ops)){const b=button(op,()=>choose(op));b.disabled=busy||phase!=='choose'||plan.length>=2;choices.append(b);}p.append(choices);}
 }
-function render(){const visible=[0,2,3];document.querySelectorAll('nav>span').forEach((e,i)=>e.classList.toggle('active',visible[i]===stage));
+function render(){const visible=[0,2,3];maxStage=Math.max(maxStage,stage);document.querySelectorAll('nav>button').forEach((e,i)=>{e.classList.toggle('active',visible[i]===stage);e.disabled=(busy&&!sweeping)||(!window.INVERSA_ACESSO_LIVRE&&visible[i]>maxStage);});
  $('title').textContent=['Ida e volta da máquina','','Por que a entrada é recuperada?','Que gráfico esse percurso produz?'][stage];
  $('task').textContent=['','','Acompanhe a composição e identifique as ações que se desfazem.','Mova a entrada. Cada ponto relaciona a entrada do percurso à saída final.'][stage];$('task').hidden=stage===0||stage===3;
  $('next').hidden=!passed;$('next').disabled=busy;$('back').hidden=stage===0;$('back').disabled=busy&&!sweeping;$('restart').disabled=busy&&!sweeping;const p=$('panel');p.replaceChildren();
@@ -143,7 +143,10 @@ function render(){const visible=[0,2,3];document.querySelectorAll('nav>span').fo
  const f=document.createElement('p');f.className='rel-formula math-block';f.setAttribute('aria-label','f inversa de f de x é igual a f inversa de x mais 2 sobre 5, que é igual a 5 vezes x mais 2 sobre 5, menos 2, que é igual a x');f.innerHTML=`<i>f</i><sup>−1</sup>(<i>f</i>(<i>x</i>)) = <i>f</i><sup>−1</sup>(${frac('<i>x</i> + 2','5')}) = 5(${frac('<i>x</i> + 2','5')}) − 2 = <i>x</i>`;p.append(f);}}
 draw();}
 $('next').onclick=()=>{if(stage===3){say('E5 concluída. Explique: por que experimentar exemplos não substitui justificar a regra?');celebrate('Percurso concluído!');return;}stage=stage===0?2:stage+1;passed=false;last=null;if(stage===2)step=0;if(stage===3){/* Parte do último número testado em Investigar, limitado a 0–12 (decisão 37). */const tested=trials.filter(tr=>tr.x!=null).map(tr=>tr.x).pop();n=Math.min(12,Math.max(0,snap(tested??5)));lastChoice=n;trail=[n];swept=false;sweepTo=null;}say('');machineLeg='out';render();};
-$('back').onclick=()=>{sweepRun++;busy=false;sweeping=false;swept=false;sweepTo=null;stage=stage===2?0:Math.max(0,stage-1);passed=false;step=0;last=null;if(stage===0){reset();return;}say('');render();};$('restart').onclick=reset;reset();
+$('back').onclick=()=>{sweepRun++;busy=false;sweeping=false;swept=false;sweepTo=null;stage=stage===2?0:Math.max(0,stage-1);passed=false;step=0;last=null;if(stage===0){reset();return;}say('');render();};$('restart').onclick=reset;
+/* Separadores como navegação (decisão 46): abrem o início do momento escolhido, se já percorrido. */
+document.querySelectorAll('nav>button').forEach(b=>b.onclick=()=>{const k=+b.dataset.go;if(k===stage||busy&&!sweeping)return;sweepRun++;busy=false;sweeping=false;swept=false;sweepTo=null;say('');if(k===0){stage=0;passed=maxStage>0;render();return;}stage=k===2?0:2;$('next').onclick();});
+reset();
 window.InverseActivity={
  /* Ajuda de cada momento (revisão do Gemini, decisão 40). */
  get help(){return [
@@ -151,8 +154,7 @@ window.InverseActivity={
   'Acompanhe a composição: a máquina soma 2 e depois divide por 5. Em cada pergunta, escolha a operação que desfaz a etapa indicada. Ao final, veja por que qualquer entrada é recuperada.',
   'Arraste o controle e solte: cada vez que você solta, o gráfico marca o ponto (entrada; saída final). Toque em Varrer para ver o percurso de 0 a 12 de uma vez. Depois responda o que acontece com a saída em relação à entrada.'][stage];},
  sources:['#next','#back','#restart'],
- tabs:'nav>span',
- /* Minibarra: Investigar 2 (números), Explicar 2 (perguntas), Relacionar 1. */
+  /* Minibarra: Investigar 2 (números), Explicar 2 (perguntas), Relacionar 1. */
  progress:()=>[[2,stage===0?t+1:2],[2,stage<2?0:stage===2?Math.min(2,step+1):2],[1,stage===3?1:0]],
  state:()=>({atStart:stage===0,busy:busy&&!sweeping,primary:stage===0&&phase==='input'?{label:'Ir',disabled:busy||!Number.isFinite(parse(inputText))}:null,retry:stage===0&&phase==='wrong'&&!busy,next:!busy&&passed,nextPulse:passed&&stage===0,terminal:stage===3&&passed,nextLabel:'Próximo'}),
  primary:go,next:()=>$('next').click(),back:()=>$('back').click(),reset,retry:redo
