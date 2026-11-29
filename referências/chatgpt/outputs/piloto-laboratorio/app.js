@@ -35,7 +35,7 @@ $('coords').hidden=s.stage==='B'&&!s.recovery;
 $('px').value=s.p[0];$('py').value=s.p[1];$('t').min=fn()==='pos'?0:-4;$('t').value=s.t;$('full').checked=s.full;$('proj').checked=s.proj;$('vx').value=s.v;
 const labels=s.question==='number'?['(−2, 1)','(2, 1)','(−1, 2)','(2, −1)']:['(−a, −b)','(b, a)','(a, −b)','(a, b)'];
 for(let i=0;i<4;i++){$('answer-'+i).textContent=labels[i];$('answer-'+i).disabled=busy;$('answer-'+i).setAttribute('aria-pressed',String(s.choice===i));}
-for(const id of ['yes','no','vtest','qx','qy','px','py','t','vx','proj','full'])$(id).disabled=busy;
+for(const id of ['yes','no','vtest','qx','qy','px','py','t','vx','proj','full','clear'])$(id).disabled=busy;
 draw();window.InverseLayout?.refresh();}
 function draw(){const W=Math.max(280,svg.clientWidth||500),Hs=Math.max(110,$('scene').clientHeight),inside=s.stage==='B'&&s.phase==='explore'&&!s.recovery,H=inside?Hs-34:Hs;svg.setAttribute('height',Hs);svg.setAttribute('viewBox',`0 0 ${W} ${Hs}`);const u=(Math.min(W,H)-40)/9.6,cx=W/2,cy=H/2+(inside?4:0),X=x=>cx+x*u,Y=y=>cy-y*u;svg._map={u,cx,cy};let out=[];
 const line=(a,b,color='var(--border)',dash='',w=1,op=1)=>`<line x1="${X(a[0])}" y1="${Y(a[1])}" x2="${X(b[0])}" y2="${Y(b[1])}" stroke="${color}" stroke-width="${w}" stroke-dasharray="${dash}" opacity="${op}"/>`;
@@ -90,7 +90,9 @@ $('start').onclick=animate;$('mark').onclick=mark;$('pause').onclick=()=>{if(run
 $('next').onclick=()=>{if(busy)return;clearFeedback();hideHighlight();if(s.recovery){ask(s.question);return;}if(s.round===1){let p;do{p=[Math.floor(Math.random()*7)-3,Math.floor(Math.random()*7)-3];}while(p[0]===p[1]||p.every((x,i)=>x===s.p[i]));s.p=p;s.round=2;s.phase='ready';s.leg=0;s.theta=0;s.highlighted=false;sync();}else{s.stage='B';s.phase='explore';s.p=[2,-1];s.wrong=false;sync();}};
 for(const [id,index] of [['px',0],['py',1]])$(id).oninput=e=>{s.p[index]=+e.target.value;draw();};
 for(let i=0;i<4;i++)$('answer-'+i).onclick=()=>answer(i);
-$('t').oninput=e=>move(+e.target.value);$('full').onchange=e=>{s.full=e.target.checked;draw();};$('proj').onchange=e=>{s.proj=e.target.checked;draw();};
+$('t').oninput=e=>move(+e.target.value);$('clear').onclick=()=>{s.trail=[];draw();};
+/* Rever Conjectura (decisão 48): quadro com (a, b) → (b, a) e o P atual como exemplo; o estudante continua na mesma função. */
+function review(){stop();const p=point();$('conj-example').textContent=`Agora: P = (${fmt(p[0])}; ${fmt(p[1])}) e P′ = (${fmt(p[1])}; ${fmt(p[0])})`;$('conjecture').showModal();sync();}$('full').onchange=e=>{s.full=e.target.checked;draw();};$('proj').onchange=e=>{s.proj=e.target.checked;draw();};
 $('scan').onclick=()=>{if(running){stop();sync();return;}motion='scan';if(s.t>=4||!s.trail.length)s.t=fn()==='pos'?0:-4;if(reduced()){move(4,true);sync();return;}running=true;last=0;sync();raf=requestAnimationFrame(tick);};
 function mouse(e){const b=svg.getBoundingClientRect(),m=svg._map;return[(e.clientX-b.left-m.cx)/m.u,-(e.clientY-b.top-m.cy)/m.u];}
 svg.onpointerdown=e=>{if(busy)return;const p=mouse(e);if(isGeometry()){if(s.phase==='ready'&&Math.hypot(p[0]-s.p[0],p[1]-s.p[1])*svg._map.u<25)animate();else if(s.phase==='mark')mark();return;}const exploring=s.stage==='B'&&s.phase==='explore',tracing=s.stage==='C'&&s.panel==='trace';if((exploring||tracing)&&Math.hypot(p[0]-point()[0],p[1]-point()[1])*svg._map.u<25){drag=true;svg.setPointerCapture(e.pointerId);}};
@@ -108,7 +110,8 @@ const api=window.InverseActivity={
   const primary=geo&&s.phase!=='done'?{label:s.phase==='ready'?'Ir':s.phase==='mark'?'Marcar':running?'Pausar':'Retomar',disabled:busy}:B&&s.phase==='explore'?{label:'Conferir',disabled:busy||!filled()}:C&&s.panel==='trace'?{label:running?'Pausar':'Varrer',disabled:busy}:null;
   const next=geo?s.phase==='done'&&!busy&&(s.stage!=='A'||s.highlighted||s.recovery):B?s.phase==='explore'&&s.pPassed:C?(s.panel==='trace'||s.passed):false;
   const last=C&&s.k===3&&s.passed;
-  return {atStart:s.stage==='A'&&s.round===1,busy,primary,retry:!!s.wrong&&!busy&&(B&&s.phase==='explore'||C&&s.panel==='test'),next,nextPulse:geo&&s.stage==='A'&&s.highlighted||last,terminal:last};},
+  return {atStart:s.stage==='A'&&s.round===1,busy,primary,swap:C&&s.panel==='trace'?{label:'Rever Conjectura'}:null,retry:!!s.wrong&&!busy&&(B&&s.phase==='explore'||C&&s.panel==='test'),next,nextPulse:geo&&s.stage==='A'&&s.highlighted||last,terminal:last};},
+ swap:review,
  primary:()=>{if(isGeometry())$(s.phase==='ready'?'start':s.phase==='mark'?'mark':'pause').click();else if(s.stage==='B')checkP();else $('scan').click();},
  next:()=>{if(busy)return;if(isGeometry())$('next').click();else if(s.stage==='B')ask('number');else if(s.panel==='trace')toQuestion();else if(s.passed&&s.k<3)goFn(s.k+1);},
  retry:()=>{s.wrong=false;clearFeedback();if(s.stage==='B'){$('qx').value='';$('qy').value='';$('qx').focus({preventScroll:true});}sync();},

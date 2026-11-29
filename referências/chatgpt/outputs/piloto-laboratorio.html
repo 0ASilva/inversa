@@ -54,7 +54,7 @@ header .brand,header>div{min-width:0}header .brand{gap:6px}
 .pform input:disabled{opacity:.6}
 #lab-inversa-v2 .feedback{min-height:20px}
 #feedback:has(.message:empty){display:block!important;visibility:hidden}
-.checks{justify-content:center;gap:18px!important}
+.checks{justify-content:space-between;gap:10px!important}#clear{font-size:14px;min-height:40px}
 .test-row{justify-content:center}.test-row .btn{min-width:84px}
 .test-btn.on{background:#e0182d;border-color:#e0182d;color:#fff}
 .test-btn.pulse:not(:disabled){animation:advance-pulse 1.4s ease-in-out infinite;border-color:#e0182d;color:#e0182d}
@@ -128,6 +128,7 @@ body[data-activity='6'] #prompt{flex-shrink:0}
 @media(prefers-reduced-motion:reduce){.layout-progress{transition:none}}
 dialog .dialog-footer{margin-top:14px!important;padding:0!important;justify-content:space-between}
 dialog .dialog-footer form{display:contents}
+.layout-footer .layout-new.layout-swap{flex:1 1 auto;max-width:200px;color:#681787;white-space:nowrap}
 /* A tela ocupa a altura real do celular: sem altura mínima fixa, os botões do pé não exigem rolagem quando há espaço. */
 body main,body #lab-inversa-v2{min-height:0!important;height:100svh}
 /* Separadores dos momentos como botões de navegação. */
@@ -157,13 +158,14 @@ body main,body #lab-inversa-v2{min-height:0!important;height:100svh}
 <div id="trace" hidden>
 <label class="form-label">Posição de P · recorte visível<input class="form-range" id="t" type="range" min="-4" max="4" step="0.02" value="0"></label>
 <button class="btn" id="scan" hidden>Varrer</button>
-<div class="row checks"><label class="form-check"><input class="form-check-input" id="proj" type="checkbox" checked><span class="form-check-label">Projeções</span></label><label class="form-check"><input class="form-check-input" id="full" type="checkbox"><span class="form-check-label">Curva refletida</span></label></div>
+<div class="row checks"><button class="btn" id="clear" type="button">Limpar rastro</button><label class="form-check"><input class="form-check-input" id="proj" type="checkbox" checked><span class="form-check-label">Projeções</span></label><label class="form-check"><input class="form-check-input" id="full" type="checkbox"><span class="form-check-label">Curva refletida</span></label></div>
 </div>
 <div id="test" hidden>
 <div id="vline-wrap" hidden><input class="form-range red-range" id="vx" type="range" min="-4" max="4" step="0.05" value="1" aria-label="Posição da reta vertical"></div>
 <div class="row test-row"><button class="btn" id="yes">Sim</button><button class="btn" id="no">Não</button><button class="btn test-btn" id="vtest" aria-pressed="false">Teste</button></div>
 </div>
 <div class="feedback" id="feedback" role="status" aria-live="polite"><span class="message" id="message"></span></div>
+<dialog id="conjecture" aria-labelledby="conj-title"><span class="eyebrow">SUA CONJECTURA</span><h2 id="conj-title">Se P = (a, b), então P′ = (b, a).</h2><p id="conj-example" class="big"></p><p>O reflexo do gráfico por y = x troca as coordenadas de cada ponto.</p><div class="layout-footer dialog-footer"><form method="dialog"><button class="layout-icon" data-layout-icon="voltar" aria-label="Voltar ao gráfico" title="Voltar ao gráfico"></button></form></div></dialog>
 <dialog id="reflection" data-local-next aria-labelledby="reflection-title"><span class="eyebrow">P E P′</span><h2 id="reflection-title">Há uma relação entre as coordenadas de P e P′.</h2><p class="big">Você já a descobriu?</p><div class="layout-footer dialog-footer"><button id="refl-back" type="button" class="layout-icon" data-layout-icon="voltar" aria-label="Voltar ao Investigar" title="Voltar"></button><button id="refl-redo" type="button" class="layout-icon" data-layout-icon="refazer" aria-label="Recomeçar o Experimentar" title="Recomeçar"></button></div></dialog>
 </div>
 <script>/* Comemoração curta, gerada localmente. Sem arquivos externos ou persistência. */
@@ -227,7 +229,7 @@ $('coords').hidden=s.stage==='B'&&!s.recovery;
 $('px').value=s.p[0];$('py').value=s.p[1];$('t').min=fn()==='pos'?0:-4;$('t').value=s.t;$('full').checked=s.full;$('proj').checked=s.proj;$('vx').value=s.v;
 const labels=s.question==='number'?['(−2, 1)','(2, 1)','(−1, 2)','(2, −1)']:['(−a, −b)','(b, a)','(a, −b)','(a, b)'];
 for(let i=0;i<4;i++){$('answer-'+i).textContent=labels[i];$('answer-'+i).disabled=busy;$('answer-'+i).setAttribute('aria-pressed',String(s.choice===i));}
-for(const id of ['yes','no','vtest','qx','qy','px','py','t','vx','proj','full'])$(id).disabled=busy;
+for(const id of ['yes','no','vtest','qx','qy','px','py','t','vx','proj','full','clear'])$(id).disabled=busy;
 draw();window.InverseLayout?.refresh();}
 function draw(){const W=Math.max(280,svg.clientWidth||500),Hs=Math.max(110,$('scene').clientHeight),inside=s.stage==='B'&&s.phase==='explore'&&!s.recovery,H=inside?Hs-34:Hs;svg.setAttribute('height',Hs);svg.setAttribute('viewBox',`0 0 ${W} ${Hs}`);const u=(Math.min(W,H)-40)/9.6,cx=W/2,cy=H/2+(inside?4:0),X=x=>cx+x*u,Y=y=>cy-y*u;svg._map={u,cx,cy};let out=[];
 const line=(a,b,color='var(--border)',dash='',w=1,op=1)=>`<line x1="${X(a[0])}" y1="${Y(a[1])}" x2="${X(b[0])}" y2="${Y(b[1])}" stroke="${color}" stroke-width="${w}" stroke-dasharray="${dash}" opacity="${op}"/>`;
@@ -282,7 +284,9 @@ $('start').onclick=animate;$('mark').onclick=mark;$('pause').onclick=()=>{if(run
 $('next').onclick=()=>{if(busy)return;clearFeedback();hideHighlight();if(s.recovery){ask(s.question);return;}if(s.round===1){let p;do{p=[Math.floor(Math.random()*7)-3,Math.floor(Math.random()*7)-3];}while(p[0]===p[1]||p.every((x,i)=>x===s.p[i]));s.p=p;s.round=2;s.phase='ready';s.leg=0;s.theta=0;s.highlighted=false;sync();}else{s.stage='B';s.phase='explore';s.p=[2,-1];s.wrong=false;sync();}};
 for(const [id,index] of [['px',0],['py',1]])$(id).oninput=e=>{s.p[index]=+e.target.value;draw();};
 for(let i=0;i<4;i++)$('answer-'+i).onclick=()=>answer(i);
-$('t').oninput=e=>move(+e.target.value);$('full').onchange=e=>{s.full=e.target.checked;draw();};$('proj').onchange=e=>{s.proj=e.target.checked;draw();};
+$('t').oninput=e=>move(+e.target.value);$('clear').onclick=()=>{s.trail=[];draw();};
+/* Rever Conjectura (decisão 48): quadro com (a, b) → (b, a) e o P atual como exemplo; o estudante continua na mesma função. */
+function review(){stop();const p=point();$('conj-example').textContent=`Agora: P = (${fmt(p[0])}; ${fmt(p[1])}) e P′ = (${fmt(p[1])}; ${fmt(p[0])})`;$('conjecture').showModal();sync();}$('full').onchange=e=>{s.full=e.target.checked;draw();};$('proj').onchange=e=>{s.proj=e.target.checked;draw();};
 $('scan').onclick=()=>{if(running){stop();sync();return;}motion='scan';if(s.t>=4||!s.trail.length)s.t=fn()==='pos'?0:-4;if(reduced()){move(4,true);sync();return;}running=true;last=0;sync();raf=requestAnimationFrame(tick);};
 function mouse(e){const b=svg.getBoundingClientRect(),m=svg._map;return[(e.clientX-b.left-m.cx)/m.u,-(e.clientY-b.top-m.cy)/m.u];}
 svg.onpointerdown=e=>{if(busy)return;const p=mouse(e);if(isGeometry()){if(s.phase==='ready'&&Math.hypot(p[0]-s.p[0],p[1]-s.p[1])*svg._map.u<25)animate();else if(s.phase==='mark')mark();return;}const exploring=s.stage==='B'&&s.phase==='explore',tracing=s.stage==='C'&&s.panel==='trace';if((exploring||tracing)&&Math.hypot(p[0]-point()[0],p[1]-point()[1])*svg._map.u<25){drag=true;svg.setPointerCapture(e.pointerId);}};
@@ -300,7 +304,8 @@ const api=window.InverseActivity={
   const primary=geo&&s.phase!=='done'?{label:s.phase==='ready'?'Ir':s.phase==='mark'?'Marcar':running?'Pausar':'Retomar',disabled:busy}:B&&s.phase==='explore'?{label:'Conferir',disabled:busy||!filled()}:C&&s.panel==='trace'?{label:running?'Pausar':'Varrer',disabled:busy}:null;
   const next=geo?s.phase==='done'&&!busy&&(s.stage!=='A'||s.highlighted||s.recovery):B?s.phase==='explore'&&s.pPassed:C?(s.panel==='trace'||s.passed):false;
   const last=C&&s.k===3&&s.passed;
-  return {atStart:s.stage==='A'&&s.round===1,busy,primary,retry:!!s.wrong&&!busy&&(B&&s.phase==='explore'||C&&s.panel==='test'),next,nextPulse:geo&&s.stage==='A'&&s.highlighted||last,terminal:last};},
+  return {atStart:s.stage==='A'&&s.round===1,busy,primary,swap:C&&s.panel==='trace'?{label:'Rever Conjectura'}:null,retry:!!s.wrong&&!busy&&(B&&s.phase==='explore'||C&&s.panel==='test'),next,nextPulse:geo&&s.stage==='A'&&s.highlighted||last,terminal:last};},
+ swap:review,
  primary:()=>{if(isGeometry())$(s.phase==='ready'?'start':s.phase==='mark'?'mark':'pause').click();else if(s.stage==='B')checkP();else $('scan').click();},
  next:()=>{if(busy)return;if(isGeometry())$('next').click();else if(s.stage==='B')ask('number');else if(s.panel==='trace')toQuestion();else if(s.passed&&s.k<3)goFn(s.k+1);},
  retry:()=>{s.wrong=false;clearFeedback();if(s.stage==='B'){$('qx').value='';$('qy').value='';$('qx').focus({preventScroll:true});}sync();},
@@ -337,9 +342,11 @@ window.addEventListener('message',e=>{if(e.source===parent&&e.data?.type==='inve
 window.INVERSA_ACESSO_LIVRE=window.INVERSA_ACESSO_LIVRE??false;
 const authorLine=document.querySelector('.layout-author span'),bar=document.createElement('span');bar.className='layout-progress';bar.setAttribute('aria-hidden','true');document.querySelector('.layout-header')?.append(bar);
 function counter(){if(!api.progress||!authorLine)return;const list=api.progress(),total=list.reduce((a,[n])=>a+n,0),cur=Math.max(1,list.reduce((a,[n,l])=>a+Math.min(n,l),0)),text=`Prof. André Silva · Tela ${cur} de ${total}`;if(authorLine.textContent!==text)authorLine.textContent=text;bar.style.width=(100*cur/total)+'%';}
-function refresh(){const s=api.state();counter();back.disabled=!!s.busy;fresh.disabled=!!s.busy;retry.hidden=!s.retry;retry.disabled=!!s.busy;primary.hidden=!s.primary;if(s.primary){if(primary.textContent!==s.primary.label)primary.textContent=s.primary.label;primary.disabled=!!s.primary.disabled;}next.hidden=!s.next;next.classList.toggle('layout-pulse',!!s.nextPulse&&!s.busy);retry.classList.toggle('layout-pulse',!!s.retry);next.disabled=!!s.busy||!!s.nextDisabled;if(s.next){const label=s.nextLabel||'Próximo';next.title=label;next.setAttribute('aria-label',label);}soundIcon();for(const selector of api.sources||[]){document.querySelectorAll(selector).forEach(e=>{if(!e.hasAttribute('data-layout-source'))e.setAttribute('data-layout-source','');});}}
-back.onclick=()=>{if(api.state().atStart)send(-1);else api.back();refresh();};primary.onclick=()=>{api.primary();refresh();};fresh.onclick=()=>{root.querySelectorAll('dialog[open]').forEach(d=>d.close());api.reset();refresh();};retry.onclick=()=>{api.retry();refresh();};next.onclick=()=>{if(api.state().terminal)send(1);else api.next();refresh();};
+function refresh(){const s=api.state();counter();back.disabled=!!s.busy;fresh.disabled=!!s.busy;{const label=s.swap?.label||'Nova';if(fresh.textContent!==label)fresh.textContent=label;fresh.classList.toggle('layout-swap',!!s.swap);}retry.hidden=!s.retry;retry.disabled=!!s.busy;primary.hidden=!s.primary;if(s.primary){if(primary.textContent!==s.primary.label)primary.textContent=s.primary.label;primary.disabled=!!s.primary.disabled;}next.hidden=!s.next;next.classList.toggle('layout-pulse',!!s.nextPulse&&!s.busy);retry.classList.toggle('layout-pulse',!!s.retry);next.disabled=!!s.busy||!!s.nextDisabled;if(s.next){const label=s.nextLabel||'Próximo';next.title=label;next.setAttribute('aria-label',label);}soundIcon();for(const selector of api.sources||[]){document.querySelectorAll(selector).forEach(e=>{if(!e.hasAttribute('data-layout-source'))e.setAttribute('data-layout-source','');});}}
+back.onclick=()=>{if(api.state().atStart)send(-1);else api.back();refresh();};primary.onclick=()=>{api.primary();refresh();};/* Uma tela pode trocar o Nova por outra ação (E4: Rever Conjectura, decisão 48). */
+fresh.onclick=()=>{if(api.state().swap){api.swap();refresh();return;}root.querySelectorAll('dialog[open]').forEach(d=>d.close());api.reset();refresh();};retry.onclick=()=>{api.retry();refresh();};next.onclick=()=>{if(api.state().terminal)send(1);else api.next();refresh();};
 /* Diálogos de fechamento. Com .dialog-footer (E3, v0.36), os botões ficam lado a lado no pé, com os ícones do rodapé. */
+document.querySelectorAll('dialog [data-layout-icon]').forEach(e=>setImage(e,e.dataset.layoutIcon));
 for(const d of document.querySelectorAll('#finish,#reflection')){const bar=d.querySelector('.dialog-footer');let b;if(bar){bar.querySelectorAll('[data-layout-icon]').forEach(e=>setImage(e,e.dataset.layoutIcon));b=iconButton('dialog-next-'+d.id,'Próximo','proximo');bar.append(b);}else{b=document.createElement('button');b.type='button';b.className='layout-primary';b.textContent='Próximo';d.append(b);}b.onclick=d.hasAttribute('data-local-next')?()=>{d.close();api.next();refresh();}:()=>{d.close();send(1);};}
 let queued=false;const observer=new MutationObserver(records=>{if(!records.some(r=>!r.target.closest?.('svg,.layout-footer,.layout-header,.layout-dialog')))return;if(queued)return;queued=true;queueMicrotask(()=>{queued=false;refresh();});});observer.observe(root,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','disabled','aria-current','aria-pressed']});
 /* Retractable header: hides when the student scrolls down; returns only when pulled (scroll up, swipe down at the top, or tap the handle). */

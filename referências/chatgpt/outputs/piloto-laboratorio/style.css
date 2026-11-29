@@ -54,7 +54,7 @@ header .brand,header>div{min-width:0}header .brand{gap:6px}
 .pform input:disabled{opacity:.6}
 #lab-inversa-v2 .feedback{min-height:20px}
 #feedback:has(.message:empty){display:block!important;visibility:hidden}
-.checks{justify-content:center;gap:18px!important}
+.checks{justify-content:space-between;gap:10px!important}#clear{font-size:14px;min-height:40px}
 .test-row{justify-content:center}.test-row .btn{min-width:84px}
 .test-btn.on{background:#e0182d;border-color:#e0182d;color:#fff}
 .test-btn.pulse:not(:disabled){animation:advance-pulse 1.4s ease-in-out infinite;border-color:#e0182d;color:#e0182d}

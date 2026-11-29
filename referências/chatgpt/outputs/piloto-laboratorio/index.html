@@ -22,13 +22,14 @@
 <div id="trace" hidden>
 <label class="form-label">Posição de P · recorte visível<input class="form-range" id="t" type="range" min="-4" max="4" step="0.02" value="0"></label>
 <button class="btn" id="scan" hidden>Varrer</button>
-<div class="row checks"><label class="form-check"><input class="form-check-input" id="proj" type="checkbox" checked><span class="form-check-label">Projeções</span></label><label class="form-check"><input class="form-check-input" id="full" type="checkbox"><span class="form-check-label">Curva refletida</span></label></div>
+<div class="row checks"><button class="btn" id="clear" type="button">Limpar rastro</button><label class="form-check"><input class="form-check-input" id="proj" type="checkbox" checked><span class="form-check-label">Projeções</span></label><label class="form-check"><input class="form-check-input" id="full" type="checkbox"><span class="form-check-label">Curva refletida</span></label></div>
 </div>
 <div id="test" hidden>
 <div id="vline-wrap" hidden><input class="form-range red-range" id="vx" type="range" min="-4" max="4" step="0.05" value="1" aria-label="Posição da reta vertical"></div>
 <div class="row test-row"><button class="btn" id="yes">Sim</button><button class="btn" id="no">Não</button><button class="btn test-btn" id="vtest" aria-pressed="false">Teste</button></div>
 </div>
 <div class="feedback" id="feedback" role="status" aria-live="polite"><span class="message" id="message"></span></div>
+<dialog id="conjecture" aria-labelledby="conj-title"><span class="eyebrow">SUA CONJECTURA</span><h2 id="conj-title">Se P = (a, b), então P′ = (b, a).</h2><p id="conj-example" class="big"></p><p>O reflexo do gráfico por y = x troca as coordenadas de cada ponto.</p><div class="layout-footer dialog-footer"><form method="dialog"><button class="layout-icon" data-layout-icon="voltar" aria-label="Voltar ao gráfico" title="Voltar ao gráfico"></button></form></div></dialog>
 <dialog id="reflection" data-local-next aria-labelledby="reflection-title"><span class="eyebrow">P E P′</span><h2 id="reflection-title">Há uma relação entre as coordenadas de P e P′.</h2><p class="big">Você já a descobriu?</p><div class="layout-footer dialog-footer"><button id="refl-back" type="button" class="layout-icon" data-layout-icon="voltar" aria-label="Voltar ao Investigar" title="Voltar"></button><button id="refl-redo" type="button" class="layout-icon" data-layout-icon="refazer" aria-label="Recomeçar o Experimentar" title="Recomeçar"></button></div></dialog>
 </div>
 </body></html>

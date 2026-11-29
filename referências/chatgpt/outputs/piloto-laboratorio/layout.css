@@ -60,6 +60,7 @@ body[data-activity='6'] #prompt{flex-shrink:0}
 @media(prefers-reduced-motion:reduce){.layout-progress{transition:none}}
 dialog .dialog-footer{margin-top:14px!important;padding:0!important;justify-content:space-between}
 dialog .dialog-footer form{display:contents}
+.layout-footer .layout-new.layout-swap{flex:1 1 auto;max-width:200px;color:#681787;white-space:nowrap}
 /* A tela ocupa a altura real do celular: sem altura mínima fixa, os botões do pé não exigem rolagem quando há espaço. */
 body main,body #lab-inversa-v2{min-height:0!important;height:100svh}
 /* Separadores dos momentos como botões de navegação. */
