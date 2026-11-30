@@ -171,8 +171,8 @@ body[data-activity='1'] .layout-footer{display:none!important}
   <div class="topo"><p class="olho">SUA APOSTA</p><button class="voltar" type="button">‹ Voltar</button></div>
   <h1><label for="why">Como você acha que o app descobriu o seu número?</label></h1>
   <textarea class="frase" id="why" rows="3" maxlength="240" placeholder="Eu acho que…"></textarea>
-  <p class="dica">Escreva com as suas palavras, em uma frase. Se não quiser escrever, toque em Continuar.</p>
-  <button class="btn" type="button" id="whyBtn">Continuar</button>
+  <p class="dica">Escreva com as suas palavras, em uma frase. Não há resposta certa: vale o que você pensa.</p>
+  <button class="btn" type="button" id="whyBtn" disabled>Continuar</button>
 </section>
 
 <section class="s" data-s="bet" hidden>
@@ -238,6 +238,7 @@ let s,t0=performance.now(),vez=0,timers=[];/* vez: invalida viradas e pulos pend
 const depois=(f,ms)=>{const t=setTimeout(f,ms);timers.push(t);return t;};
 function limpaRevelacao(){vez++;timers.forEach(clearTimeout);timers=[];$('cartaRev').getAnimations().forEach(a=>a.cancel());}
 function lerGuardada(){try{const v=JSON.parse(localStorage.getItem(CHAVE)||'null');return v&&OPCOES.some(o=>o.id===v.aposta)?v:null;}catch(e){return null;}}
+function apaga(){try{localStorage.removeItem(CHAVE);}catch(e){}window.inversaAposta=null;}
 function gravar(r){try{localStorage.setItem(CHAVE,JSON.stringify(r));return true;}catch(e){return false;}}
 
 /* ---------- Números soprados ---------- */
@@ -322,7 +323,7 @@ function guardar(){if(!s.bet)return;
  s.guardadoAqui=gravar(registro);window.inversaAposta=registro;if(parent!==window)parent.postMessage({type:'inverse:caderno',registro},'*');
  resumo();mostra('saved');}
 function novo(inicio){pare();limpaRevelacao();s={tela:'think',op:0,result:null,number:null,bet:null,why:'',busy:false,guardadoAqui:null};
- $('res').value='';$('why').value='';$('opcoes').replaceChildren();fb('');$('refazer').hidden=true;mostra('think');if(!inicio)entrar();}
+ $('res').value='';$('why').value='';$('opcoes').replaceChildren();fb('');$('refazer').hidden=true;$('whyBtn').disabled=true;mostra('think');if(!inicio)entrar();}
 
 $('pensei').onclick=()=>{if(s.busy)return;sair(()=>{s.op=0;mostra('ops');contas();});};
 $('opBtn').onclick=()=>{if(s.op===0){s.op=1;contas();}else{s.op=2;$('res').value='';fb('');$('refazer').hidden=true;mostra('type');setTimeout(()=>$('res').focus(),60);}};
@@ -331,9 +332,11 @@ $('res').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();r
 $('res').addEventListener('input',()=>{fb('');$('refazer').hidden=true;});
 $('refazer').onclick=()=>{s.op=0;$('res').value='';mostra('ops');contas();$('opTit').textContent='Pense no mesmo número e refaça: × 3.';};
 $('revProx').onclick=()=>{if(s.busy)return;sair(()=>{mostra('why');setTimeout(()=>$('why').focus(),60);});};
-$('whyBtn').onclick=()=>{s.why=$('why').value.trim().replace(/\s+/g,' ');montaOpcoes();mostra('bet');};
+const fraseOk=()=>$('why').value.trim().length>=3;/* frase obrigatória (decisão 55) */
+$('why').addEventListener('input',()=>{$('whyBtn').disabled=!fraseOk();});
+$('whyBtn').onclick=()=>{if(!fraseOk())return;s.why=$('why').value.trim().replace(/\s+/g,' ');montaOpcoes();mostra('bet');};
 $('betBtn').onclick=guardar;
-$('recomecar').onclick=()=>{t0=performance.now();novo();};
+$('recomecar').onclick=()=>{apaga();t0=performance.now();novo();};/* Recomeçar apaga a aposta guardada (decisão 55) */
 $('rio').onclick=()=>window.InverseLayout?.navigate(2);
 document.querySelectorAll('.voltar').forEach(v=>v.onclick=()=>{if(s.busy)return;const t=s.tela;if(t==='reveal')limpaRevelacao();
  if(t==='ops'&&s.op>0){s.op--;contas();return;}
@@ -341,16 +344,16 @@ document.querySelectorAll('.voltar').forEach(v=>v.onclick=()=>{if(s.busy)return;
  if(ant==='think')entrar();else if(ant==='reveal'){parados();if(s.number!==null)preencheRevelacao(s.number);}});
 
 window.InverseActivity={
- help:'Siga a tela: pense em um número, faça as duas contas (pode usar a calculadora) e digite o resultado. O app vai descobrir o seu número. Depois, registre a sua aposta: primeiro escreva como acha que ele descobriu, depois escolha a resposta mais perto da sua. Não há resposta certa nesta hora; a aposta volta para você no fim do percurso.',
+ help:'Siga a tela: pense em um número, faça as duas contas (pode usar a calculadora) e digite o resultado. O app vai descobrir o seu número. Depois, registre a sua aposta: primeiro escreva, com as suas palavras, como acha que ele descobriu; depois escolha a resposta mais perto da sua. Não há resposta certa nesta hora; a aposta volta para você no fim do percurso.',
  progress:()=>[[6,POS[s.tela]]],
  /* Sem rodapé (decisão 53): os botões ficam no conteúdo. */
  state:()=>({atStart:s.tela==='think',busy:s.busy,primary:null,next:false,retry:false}),
  primary:()=>{},next:()=>{},back:()=>{},retry:()=>{},
- reset:()=>{t0=performance.now();novo();}
+ reset:()=>{apaga();t0=performance.now();novo();}
 };
 novo(true);let mexeu=false;/* entrada inicial única: só se o aluno ainda não agiu */
 document.addEventListener('pointerdown',()=>{mexeu=true;},{capture:true,once:true});
-{const g=lerGuardada();if(g){pare();parados();Object.assign(s,{number:g.numero,result:g.resultado,bet:g.aposta,why:g.frase||'',guardadoAqui:true});$('why').value=s.why;montaOpcoes();resumo();mostra('saved');}}
+{const g=lerGuardada();if(g){pare();parados();Object.assign(s,{number:g.numero,result:g.resultado,bet:g.aposta,why:g.frase||'',guardadoAqui:true});$('why').value=s.why;$('whyBtn').disabled=!fraseOk();montaOpcoes();resumo();mostra('saved');}}
 const comecar=()=>{if(s.tela==='think'&&!s.busy&&!mexeu)entrar();else if(s.tela==='think'&&!s.busy)parados();};
 Promise.all(imgs.map(im=>im.decode?im.decode().catch(()=>{}):0)).then(()=>(document.fonts?document.fonts.ready:Promise.resolve())).then(()=>setTimeout(comecar,300));
 })();
