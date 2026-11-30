@@ -103,3 +103,7 @@ A descrição do E2 em `00` foi atualizada a partir dos textos do código v0.33 
 ## P11. Versão para computador: calculadora para números irracionais
 
 No E5 o estudante pode digitar qualquer número real que caiba no teclado: inteiros, decimais, negativos e frações como 1/3. Um irracional só entra como aproximação decimal. A versão para computador deve ter uma calculadora (por exemplo, com √ e π) para experimentar valores irracionais. Ponto a decidir: a tabela mostra até seis casas decimais e marca com "…" o que foi cortado. Isso é suficiente para o estudante perceber que a volta recupera a entrada, ou a calculadora deveria trabalhar com a forma exata (√2, π)?
+
+## P12. Fonte do app (Open Sans do Canva)
+
+O protótipo da abertura no visual do Canva (30/11/2026) usa uma fonte que parece a Open Sans; o SVG traz o texto desenhado, sem o nome da fonte, então isso precisa ser confirmado. O restante do app usa a fonte do próprio aparelho. Registro do professor: "para a abertura a fonte trouxe aparência de robustez, mas não sei como seria nas etapas onde temos locais com fontes já bem estranguladas". **Decisão adiada para o final**, quando for possível avaliar o app inteiro. Até lá, a abertura pode usar a Open Sans só como teste. Custo de adotar: embutir a fonte no app (algumas dezenas de KB) e conferir as telas apertadas de E3 a E6, com 320 px de largura.

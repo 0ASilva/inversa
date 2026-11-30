@@ -1,0 +1,4 @@
+/* Abertura A no visual do Canva (decisão 53). Fonte Open Sans em teste (P12). */
+:root{--bg:#fffcf3;--ink:#111;--roxo:#681787;--lilas:#dccbff;--lilas2:#f1eaff;--ouro:#f4b223}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
