@@ -14,7 +14,9 @@ const POS={think:1,ops:2,type:3,reveal:3,why:4,bet:5,saved:6};/* a revelação c
 const ANT={ops:'think',type:'ops',reveal:'type',why:'reveal',bet:'why',saved:'bet'};
 const reduz=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const refresh=()=>window.InverseLayout?.refresh();
-let s,t0=performance.now();
+let s,t0=performance.now(),vez=0,timers=[];/* vez: invalida viradas e pulos pendentes (revisão do Gemini) */
+const depois=(f,ms)=>{const t=setTimeout(f,ms);timers.push(t);return t;};
+function limpaRevelacao(){vez++;timers.forEach(clearTimeout);timers=[];$('cartaRev').getAnimations().forEach(a=>a.cancel());}
 function lerGuardada(){try{const v=JSON.parse(localStorage.getItem(CHAVE)||'null');return v&&OPCOES.some(o=>o.id===v.aposta)?v:null;}catch(e){return null;}}
 function gravar(r){try{localStorage.setItem(CHAVE,JSON.stringify(r));return true;}catch(e){return false;}}
 
@@ -68,23 +70,24 @@ function confete(){const box=$('confete');box.replaceChildren();if(reduz())retur
  for(let i=0;i<36;i++){const c=document.createElement('i'),a=Math.random()*Math.PI*2,r=80+Math.random()*120;c.style.setProperty('--dx',Math.cos(a)*r+'px');c.style.setProperty('--dy',Math.sin(a)*r*.8-30+'px');c.style.setProperty('--rot',(Math.random()*720-360)+'deg');c.style.background=cores[i%cores.length];c.style.animationDelay=Math.random()*.1+'s';box.append(c);}
  setTimeout(()=>box.replaceChildren(),1500);}
 const sinal=n=>String(n).replace('-','−');
+function preencheRevelacao(x){const carta=$('cartaRev');carta.replaceChildren();
+ if(x>=1&&x<=10&&NUMS[x]){const im=new Image();im.src=NUMS[x];im.alt=String(x);carta.append(im);}else carta.textContent=sinal(x);
+ $('revTit').textContent=`Você pensou no ${sinal(x)}!`;
+ $('revNota').textContent=x<1||x>10?'Você saiu do intervalo de 1 a 10, mas a mágica funcionou mesmo assim.':'';
+ $('revProx').disabled=false;}
 function revelar(){
  const txt=$('res').value.trim().replace(/\s/g,'').replace('−','-');
  if(!/^-?\d+$/.test(txt)){fb(txt?'Digite só o resultado, um número inteiro (por exemplo, 22).':'Digite o resultado das contas.');return;}
  const r=+txt,x=(r-7)/3;
  if(!Number.isInteger(x)){fb(`Hum… nenhum número inteiro dá ${sinal(txt)} com essas contas. Refaça as contas com calma.`);$('refazer').hidden=false;return;}
  s.result=r;s.number=x;fb('');$('refazer').hidden=true;
- const carta=$('cartaRev');carta.replaceChildren('?');$('revTit').textContent='…';$('revNota').textContent='';$('revProx').disabled=true;
+ limpaRevelacao();const minha=vez;const carta=$('cartaRev');carta.replaceChildren('?');$('revTit').textContent='…';$('revNota').textContent='';$('revProx').disabled=true;
  mostra('reveal');entrar();
- const vira=()=>{carta.replaceChildren();
-  if(x>=1&&x<=10&&NUMS[x]){const im=new Image();im.src=NUMS[x];im.alt=String(x);carta.append(im);}else carta.textContent=sinal(x);
-  $('revTit').textContent=`Você pensou no ${sinal(x)}!`;
-  $('revNota').textContent=x<1||x>10?'Você saiu do intervalo de 1 a 10, mas a mágica funcionou mesmo assim.':'';
-  $('revProx').disabled=false;window.playSuccessSound?.();confete();
-  if(x>=1&&x<=10&&!reduz())setTimeout(()=>imgs[x-1].animate([{transform:'translateY(0) scale(1)'},{transform:'translateY(-26px) scale(1.25)'},{transform:'translateY(0) scale(1)'},{transform:'translateY(-12px) scale(1.1)'},{transform:'translateY(0) scale(1)'}],{duration:900,easing:'ease-out'}),300);};
+ const vira=()=>{if(minha!==vez||s.tela!=='reveal')return;preencheRevelacao(x);window.playSuccessSound?.();confete();
+  if(x>=1&&x<=10&&!reduz())depois(()=>{if(minha===vez)imgs[x-1].animate([{transform:'translateY(0) scale(1)'},{transform:'translateY(-26px) scale(1.25)'},{transform:'translateY(0) scale(1)'},{transform:'translateY(-12px) scale(1.1)'},{transform:'translateY(0) scale(1)'}],{duration:900,easing:'ease-out'});},300);};
  if(reduz()){vira();return;}
- setTimeout(()=>{if(s.tela!=='reveal')return;const a=carta.animate([{transform:'rotate(-10deg) rotateY(0)'},{transform:'rotate(-4deg) rotateY(90deg)'}],{duration:260,easing:'ease-in',fill:'forwards'});
-  a.onfinish=()=>{vira();a.cancel();carta.animate([{transform:'rotate(-4deg) rotateY(90deg)'},{transform:'rotate(-10deg) rotateY(0)'}],{duration:300,easing:'ease-out'});};},1100);
+ depois(()=>{if(minha!==vez||s.tela!=='reveal')return;const a=carta.animate([{transform:'rotate(-10deg) rotateY(0)'},{transform:'rotate(-4deg) rotateY(90deg)'}],{duration:260,easing:'ease-in',fill:'forwards'});
+  a.onfinish=()=>{if(minha!==vez)return;vira();a.cancel();carta.animate([{transform:'rotate(-4deg) rotateY(90deg)'},{transform:'rotate(-10deg) rotateY(0)'}],{duration:300,easing:'ease-out'});};},1100);
 }
 function montaOpcoes(){const box=$('opcoes');box.replaceChildren();const tres=OPCOES.slice(0,3);
  for(let i=2;i>0;i--){const j=Math.floor(Math.random()*(i+1));[tres[i],tres[j]]=[tres[j],tres[i]];}
@@ -98,8 +101,8 @@ function guardar(){if(!s.bet)return;
  const registro={abertura:'ab-magica',numero:s.number,resultado:s.result,aposta:s.bet,apostaTexto:OPCOES.find(o=>o.id===s.bet).texto,frase:s.why,segundos:Math.round((performance.now()-t0)/1000),quando:new Date().toISOString()};
  s.guardadoAqui=gravar(registro);window.inversaAposta=registro;if(parent!==window)parent.postMessage({type:'inverse:caderno',registro},'*');
  resumo();mostra('saved');}
-function novo(){pare();s={tela:'think',op:0,result:null,number:null,bet:null,why:'',busy:false,guardadoAqui:null};
- $('res').value='';$('why').value='';$('opcoes').replaceChildren();fb('');$('refazer').hidden=true;mostra('think');entrar();}
+function novo(inicio){pare();limpaRevelacao();s={tela:'think',op:0,result:null,number:null,bet:null,why:'',busy:false,guardadoAqui:null};
+ $('res').value='';$('why').value='';$('opcoes').replaceChildren();fb('');$('refazer').hidden=true;mostra('think');if(!inicio)entrar();}
 
 $('pensei').onclick=()=>{if(s.busy)return;sair(()=>{s.op=0;mostra('ops');contas();});};
 $('opBtn').onclick=()=>{if(s.op===0){s.op=1;contas();}else{s.op=2;$('res').value='';fb('');$('refazer').hidden=true;mostra('type');setTimeout(()=>$('res').focus(),60);}};
@@ -112,10 +115,10 @@ $('whyBtn').onclick=()=>{s.why=$('why').value.trim().replace(/\s+/g,' ');montaOp
 $('betBtn').onclick=guardar;
 $('recomecar').onclick=()=>{t0=performance.now();novo();};
 $('rio').onclick=()=>window.InverseLayout?.navigate(2);
-document.querySelectorAll('.voltar').forEach(v=>v.onclick=()=>{if(s.busy)return;const t=s.tela;
+document.querySelectorAll('.voltar').forEach(v=>v.onclick=()=>{if(s.busy)return;const t=s.tela;if(t==='reveal')limpaRevelacao();
  if(t==='ops'&&s.op>0){s.op--;contas();return;}
  const ant=ANT[t];mostra(ant);if(ant==='ops'){s.op=1;contas();}
- if(ant==='think')entrar();else if(ant==='reveal')parados();});
+ if(ant==='think')entrar();else if(ant==='reveal'){parados();if(s.number!==null)preencheRevelacao(s.number);}});
 
 window.InverseActivity={
  help:'Siga a tela: pense em um número, faça as duas contas (pode usar a calculadora) e digite o resultado. O app vai descobrir o seu número. Depois, registre a sua aposta: primeiro escreva como acha que ele descobriu, depois escolha a resposta mais perto da sua. Não há resposta certa nesta hora; a aposta volta para você no fim do percurso.',
@@ -125,8 +128,9 @@ window.InverseActivity={
  primary:()=>{},next:()=>{},back:()=>{},retry:()=>{},
  reset:()=>{t0=performance.now();novo();}
 };
-novo();
+novo(true);let mexeu=false;/* entrada inicial única: só se o aluno ainda não agiu */
+document.addEventListener('pointerdown',()=>{mexeu=true;},{capture:true,once:true});
 {const g=lerGuardada();if(g){pare();parados();Object.assign(s,{number:g.numero,result:g.resultado,bet:g.aposta,why:g.frase||'',guardadoAqui:true});$('why').value=s.why;montaOpcoes();resumo();mostra('saved');}}
-const comecar=()=>{if(s.tela==='think')entrar();};
+const comecar=()=>{if(s.tela==='think'&&!s.busy&&!mexeu)entrar();else if(s.tela==='think'&&!s.busy)parados();};
 Promise.all(imgs.map(im=>im.decode?im.decode().catch(()=>{}):0)).then(()=>(document.fonts?document.fonts.ready:Promise.resolve())).then(()=>setTimeout(comecar,300));
 })();
