@@ -1,47 +1,73 @@
 <!doctype html>
 <html lang="pt-BR">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#473366"><title>Inversão · Abertura: a mágica do número</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"><script src="success-audio.js" defer></script><script src="app.js" defer></script><link rel="stylesheet" href="layout.css"><script src="icons.js" defer></script><script src="layout.js" defer></script></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#473366"><title>Inversão · Abertura: a mágica do número</title><link rel="icon" href="data:,">
+<!-- Fonte do visual do Canva em teste (pendência P12 em docs/07): se não carregar, fica a do aparelho. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&amp;display=swap" rel="stylesheet" data-externa>
+<link rel="stylesheet" href="style.css"><script src="success-audio.js" defer></script><script src="numeros.js" defer></script><script src="app.js" defer></script><link rel="stylesheet" href="layout.css"><link rel="stylesheet" href="abertura.css"><script src="icons.js" defer></script><script src="layout.js" defer></script></head>
 <body data-activity="1"><main class="app">
 <header class="layout-header"><button id="layout-menu" type="button" aria-label="Abrir etapas" title="Etapas"></button><p class="layout-author"><strong>Inversa</strong><span>Prof. André Silva - v.01</span></p><button id="help" type="button" aria-label="Ajuda" title="Ajuda"></button><button id="sound-toggle" type="button" aria-label="Silenciar som das comemorações" aria-pressed="true" title="Som"></button></header>
-<div class="heading"><span id="eyebrow">ABERTURA · A MÁGICA DO NÚMERO</span><h2 id="question">Pense em um número inteiro de 1 a 10.</h2></div>
 
-<section class="stage" aria-live="polite">
-  <div id="card" class="card">
-    <div id="card-think" class="card-face"><span class="hat" aria-hidden="true">✦</span><p class="big">Guarde o número em segredo.</p><p>Não escreva em lugar nenhum. O app vai tentar descobrir qual é.</p></div>
-    <div id="card-ops" class="card-face" hidden>
-      <ol class="ops">
-        <li id="op1"><span class="chip">× 3</span><span class="op-text">Multiplique seu número por 3.</span></li>
-        <li id="op2"><span class="chip">+ 7</span><span class="op-text">Some 7 ao resultado.</span></li>
-      </ol>
-      <p class="hint">Pode usar a calculadora.</p>
-    </div>
-    <div id="card-type" class="card-face" hidden>
-      <label for="result" class="big">Qual foi o resultado?</label>
-      <input id="result" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="go" aria-describedby="result-hint" placeholder="digite aqui">
-      <p id="result-hint" class="hint">O app vai descobrir o número que você pensou.</p>
-    </div>
-    <div id="card-reveal" class="card-face" hidden>
-      <p>Você pensou no…</p><p id="reveal-number" class="huge">5</p>
-    </div>
-    <div id="card-why" class="card-face card-bet" hidden>
-      <label for="why" class="big">Como você acha que o app descobriu o seu número?</label>
-      <textarea id="why" rows="3" maxlength="240" placeholder="Eu acho que…"></textarea>
-      <p class="hint">Escreva com as suas palavras, em uma frase. Se não quiser escrever, toque em Continuar.</p>
-    </div>
-    <div id="card-bet" class="card-face card-bet" hidden>
-      <fieldset><legend class="big">Qual destas fica mais perto do que você pensou?</legend>
-        <div id="bet-options" class="bet-options"></div>
-      </fieldset>
-    </div>
-    <div id="card-saved" class="card-face" hidden>
-      <span class="hat" aria-hidden="true">✎</span>
-      <p class="big">Aposta guardada no seu caderno.</p>
-      <p id="saved-summary" class="saved-summary"></p>
-      <p>No fim do percurso, ela volta para você. Agora, siga para o Rio.</p>
-    </div>
-  </div>
-  <div id="confetti" aria-hidden="true"></div>
+<section class="s" data-s="think">
+  <div class="topo"><p class="olho">UMA MÁGICA</p></div>
+  <h1>Pense em um número inteiro de 1 a 10.</h1>
+  <div class="palco"><div class="carta" aria-hidden="true">?</div></div>
+  <p class="titulo">Guarde o número em segredo</p>
+  <p class="texto">Não escreva em lugar nenhum. Vou tentar descobrir qual é.</p>
+  <button class="btn" type="button" id="pensei">Já pensei!</button>
+  <p class="privacidade">Nada do que você digita é enviado. A sua aposta fica guardada só neste aparelho.</p>
 </section>
-<p id="feedback" role="status"></p>
-<p id="privacy" class="note">Nada do que você digita é enviado. A sua aposta fica guardada só neste aparelho.</p>
+
+<section class="s" data-s="ops" hidden>
+  <div class="topo"><p class="olho">UMA MÁGICA</p><button class="voltar" type="button">‹ Voltar</button></div>
+  <h1>Agora, faça duas contas com ele.</h1>
+  <div class="palco duas"><div class="carta" id="c1">× 3</div><div class="carta" id="c2">+ 7</div></div>
+  <p class="titulo" id="opTit">Multiplique seu número por 3.</p>
+  <p class="texto">Pode usar a calculadora.</p>
+  <button class="btn" type="button" id="opBtn">Já multipliquei</button>
+</section>
+
+<section class="s" data-s="type" hidden>
+  <div class="topo"><p class="olho">UMA MÁGICA</p><button class="voltar" type="button">‹ Voltar</button></div>
+  <h1>Digite o resultado final.</h1>
+  <div class="palco pequena"><div class="carta" aria-hidden="true">?</div></div>
+  <label class="titulo" for="res">Qual foi o resultado?</label>
+  <input class="campo" id="res" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="go" placeholder="?">
+  <p class="fb" id="fb" role="status"></p>
+  <div class="botoes"><button class="btn contorno" type="button" id="refazer" hidden>Refazer</button><button class="btn" type="button" id="revelar">Revelar</button></div>
+</section>
+
+<section class="s" data-s="reveal" hidden>
+  <div class="topo"><p class="olho">UMA MÁGICA</p><button class="voltar" type="button">‹ Voltar</button></div>
+  <h1>Acertei?</h1>
+  <div class="palco"><div class="carta" id="cartaRev" aria-hidden="true">?</div><div class="confete" id="confete" aria-hidden="true"></div></div>
+  <p class="titulo" id="revTit" aria-live="polite">…</p>
+  <p class="texto" id="revNota"></p>
+  <button class="btn" type="button" id="revProx">Próximo</button>
+</section>
+
+<section class="s" data-s="why" hidden>
+  <div class="topo"><p class="olho">SUA APOSTA</p><button class="voltar" type="button">‹ Voltar</button></div>
+  <h1><label for="why">Como você acha que o app descobriu o seu número?</label></h1>
+  <textarea class="frase" id="why" rows="3" maxlength="240" placeholder="Eu acho que…"></textarea>
+  <p class="dica">Escreva com as suas palavras, em uma frase. Se não quiser escrever, toque em Continuar.</p>
+  <button class="btn" type="button" id="whyBtn">Continuar</button>
+</section>
+
+<section class="s" data-s="bet" hidden>
+  <div class="topo"><p class="olho">SUA APOSTA</p><button class="voltar" type="button">‹ Voltar</button></div>
+  <h1 id="betQ">Qual destas fica mais perto do que você pensou?</h1>
+  <div class="opcoes" id="opcoes" role="radiogroup" aria-labelledby="betQ"></div>
+  <button class="btn" type="button" id="betBtn" disabled>Guardar aposta</button>
+</section>
+
+<section class="s" data-s="saved" hidden>
+  <div class="topo"><p class="olho">SUA APOSTA</p><button class="voltar" type="button">‹ Voltar</button></div>
+  <h1>Aposta guardada no seu caderno.</h1>
+  <div class="resumo" id="resumo"></div>
+  <p class="texto" style="margin-top:14px">No fim do percurso, ela volta para você. Agora, siga para o Rio.</p>
+  <div class="botoes"><button class="btn contorno" type="button" id="recomecar">Recomeçar</button><button class="btn" type="button" id="rio">Ir para o Rio</button></div>
+</section>
+
+<div class="fila" id="fila" aria-hidden="true"></div>
+<div class="faixa" aria-hidden="true"></div>
 </main></body></html>
