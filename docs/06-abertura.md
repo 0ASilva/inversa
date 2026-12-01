@@ -31,7 +31,7 @@ Captar a atenção de forma rápida, clara e convidativa e, ao mesmo tempo, **pl
 - **Roteiro (~35 s):** "Pense num número. Multiplique por 3. Some 7. Digite o resultado." O app revela o número pensado.
 - **Cuidado:** usar no máximo 2 operações, porque cálculo mental demais estoura o tempo. Permitir calculadora.
 - **Aposta:** "Como o app descobriu seu número?" (uma frase livre).
-- **Retorno na reflexão:** "Você desfez as contas do app de trás para frente. Sua explicação no começo chegou perto disso?"
+- **Retorno nas etapas (decisão 56):** um aceno curto no fim do Desfazer do E3 e a parte final "Sua aposta" do E6: o aluno explica de novo, com o próprio número, e só depois compara com a frase e a opção do começo e com a conta de volta.
 
 ### B. Desconto de 20%
 - **Roteiro (~20 s):** "Um tênis custa R$ 80 com 20% de desconto. Para achar o preço original, basta somar 20%." Verdadeiro ou falso? O aluno aposta antes de calcular, e o app revela R$ 96 contra R$ 100.
