@@ -3,11 +3,11 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#473366"><title>Inversão · Abertura: a mágica do número</title><link rel="icon" href="data:,">
 <!-- Fonte do visual do Canva em teste (pendência P12 em docs/07): se não carregar, fica a do aparelho. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&amp;display=swap" rel="stylesheet" data-externa>
-<link rel="stylesheet" href="style.css"><script src="success-audio.js" defer></script><script src="numeros.js" defer></script><script src="app.js" defer></script><link rel="stylesheet" href="layout.css"><link rel="stylesheet" href="abertura.css"><script src="icons.js" defer></script><script src="layout.js" defer></script></head>
+<link rel="stylesheet" href="style.css"><script src="success-audio.js" defer></script><script src="escolha.js" defer></script><script src="numeros.js" defer></script><script src="app.js" defer></script><script src="desconto.js" defer></script><script src="cartas.js" defer></script><link rel="stylesheet" href="layout.css"><link rel="stylesheet" href="abertura.css"><script src="icons.js" defer></script><script src="layout.js" defer></script></head>
 <body data-activity="1"><main class="app">
 <header class="layout-header"><button id="layout-menu" type="button" aria-label="Abrir etapas" title="Etapas"></button><p class="layout-author"><strong>Inversa</strong><span>Prof. André Silva - v.01</span></p><button id="help" type="button" aria-label="Ajuda" title="Ajuda"></button><button id="sound-toggle" type="button" aria-label="Silenciar som das comemorações" aria-pressed="true" title="Som"></button></header>
 
-<section class="s" data-s="think">
+<section class="s" data-ab="magica" data-s="think">
   <div class="topo"><p class="olho">UMA MÁGICA</p></div>
   <h1>Pense em um número inteiro de 1 a 10.</h1>
   <div class="palco"><div class="carta" aria-hidden="true">?</div></div>
@@ -17,7 +17,7 @@
   <p class="privacidade">Nada do que você digita é enviado. A sua aposta fica guardada só neste aparelho.</p>
 </section>
 
-<section class="s" data-s="ops" hidden>
+<section class="s" data-ab="magica" data-s="ops" hidden>
   <div class="topo"><p class="olho">UMA MÁGICA</p><button class="voltar" type="button">‹ Voltar</button></div>
   <h1>Agora, faça duas contas com ele.</h1>
   <div class="palco duas"><div class="carta" id="c1">× 3</div><div class="carta" id="c2">+ 7</div></div>
@@ -26,7 +26,7 @@
   <button class="btn" type="button" id="opBtn">Já multipliquei</button>
 </section>
 
-<section class="s" data-s="type" hidden>
+<section class="s" data-ab="magica" data-s="type" hidden>
   <div class="topo"><p class="olho">UMA MÁGICA</p><button class="voltar" type="button">‹ Voltar</button></div>
   <h1>Digite o resultado final.</h1>
   <div class="palco pequena"><div class="carta" aria-hidden="true">?</div></div>
@@ -36,7 +36,7 @@
   <div class="botoes"><button class="btn contorno" type="button" id="refazer" hidden>Refazer</button><button class="btn" type="button" id="revelar">Revelar</button></div>
 </section>
 
-<section class="s" data-s="reveal" hidden>
+<section class="s" data-ab="magica" data-s="reveal" hidden>
   <div class="topo"><p class="olho">UMA MÁGICA</p><button class="voltar" type="button">‹ Voltar</button></div>
   <h1>Acertei?</h1>
   <div class="palco"><div class="carta" id="cartaRev" aria-hidden="true">?</div><div class="confete" id="confete" aria-hidden="true"></div></div>
@@ -45,7 +45,7 @@
   <button class="btn" type="button" id="revProx">Próximo</button>
 </section>
 
-<section class="s" data-s="why" hidden>
+<section class="s" data-ab="magica" data-s="why" hidden>
   <div class="topo"><p class="olho">SUA APOSTA</p><button class="voltar" type="button">‹ Voltar</button></div>
   <h1><label for="why">Como você acha que o app descobriu o seu número?</label></h1>
   <textarea class="frase" id="why" rows="3" maxlength="240" placeholder="Eu acho que…"></textarea>
@@ -53,14 +53,14 @@
   <button class="btn" type="button" id="whyBtn" disabled>Continuar</button>
 </section>
 
-<section class="s" data-s="bet" hidden>
+<section class="s" data-ab="magica" data-s="bet" hidden>
   <div class="topo"><p class="olho">SUA APOSTA</p><button class="voltar" type="button">‹ Voltar</button></div>
   <h1 id="betQ">Qual destas fica mais perto do que você pensou?</h1>
   <div class="opcoes" id="opcoes" role="radiogroup" aria-labelledby="betQ"></div>
   <button class="btn" type="button" id="betBtn" disabled>Guardar aposta</button>
 </section>
 
-<section class="s" data-s="saved" hidden>
+<section class="s" data-ab="magica" data-s="saved" hidden>
   <div class="topo"><p class="olho">SUA APOSTA</p><button class="voltar" type="button">‹ Voltar</button></div>
   <h1>Aposta guardada no seu caderno.</h1>
   <div class="resumo" id="resumo"></div>
@@ -68,6 +68,88 @@
   <div class="botoes"><button class="btn contorno" type="button" id="recomecar">Recomeçar</button><button class="btn" type="button" id="rio">Ir para o Rio</button></div>
 </section>
 
-<div class="fila" id="fila" aria-hidden="true"></div>
+<!-- Abertura B: desconto de 20% (ab-desconto). Ficha em docs/06; decisão 58. -->
+<section class="s" data-ab="desconto" data-s="caso" hidden>
+  <div class="topo"><p class="olho">UM DESCONTO</p></div>
+  <h1>Na promoção, com 20% de desconto, o tênis sai por R$ 80.</h1>
+  <div class="palco"><div class="carta etiqueta" aria-hidden="true"><span class="selo">−20%</span><span class="preco">R$ 80</span></div></div>
+  <p class="titulo">“Para achar o preço sem desconto, basta somar 20% aos R$ 80.”</p>
+  <p class="texto">Verdadeiro ou falso? Responda sem fazer contas: vale o primeiro palpite.</p>
+  <div class="botoes"><button class="btn" type="button" data-vf="v">Verdadeiro</button><button class="btn" type="button" data-vf="f">Falso</button></div>
+  <p class="privacidade">Nada do que você digita é enviado. A sua aposta fica guardada só neste aparelho.</p>
+</section>
+
+<section class="s" data-ab="desconto" data-s="porque" hidden>
+  <div class="topo"><p class="olho">SUA APOSTA</p><button class="voltar" type="button">‹ Voltar</button></div>
+  <h1><label for="dWhy" id="dWhyQ">Por que você acha que é verdadeiro?</label></h1>
+  <textarea class="frase" id="dWhy" rows="3" maxlength="240" placeholder="Eu acho que…"></textarea>
+  <p class="dica">Escreva com as suas palavras, em uma frase. Não há resposta certa: vale o que você pensa.</p>
+  <button class="btn" type="button" id="dWhyBtn" disabled>Guardar e ver a resposta</button>
+</section>
+
+<section class="s" data-ab="desconto" data-s="resposta" hidden>
+  <div class="topo"><p class="olho">A RESPOSTA</p></div>
+  <h1 id="dRevTit">É falso: o preço sem desconto era R$ 100.</h1>
+  <ol class="contas" id="dContas">
+    <li><span>R$ 80 somando 20%</span><b>R$ 96</b></li>
+    <li class="erro"><span>Conferindo: R$ 96 com 20% de desconto</span><b>R$ 76,80</b><small>não volta aos R$ 80</small></li>
+    <li class="certo"><span>R$ 100 com 20% de desconto</span><b>R$ 80</b><small>é este o preço da promoção</small></li>
+  </ol>
+  <p class="texto" id="dRevNota"></p>
+  <button class="btn" type="button" id="dRevProx">Próximo</button>
+</section>
+
+<section class="s" data-ab="desconto" data-s="guardada" hidden>
+  <div class="topo"><p class="olho">SUA APOSTA</p><button class="voltar" type="button">‹ Voltar</button></div>
+  <h1>Aposta guardada no seu caderno.</h1>
+  <div class="resumo" id="dResumo"></div>
+  <p class="levar"><strong>Uma pergunta para levar:</strong> se somar 20% não desfaz o desconto de 20%, que conta desfaz?</p>
+  <p class="texto">No fim do percurso, ela volta para você. Agora, siga para o Rio.</p>
+  <div class="botoes"><button class="btn contorno" type="button" id="dRecomecar">Recomeçar</button><button class="btn" type="button" id="dRio">Ir para o Rio</button></div>
+</section>
+
+<!-- Abertura C: dá para voltar? (ab-cartas). Ficha em docs/06; decisão 59. -->
+<section class="s" data-ab="cartas" data-s="regra" hidden>
+  <div class="topo"><p class="olho">DÁ PARA VOLTAR?</p></div>
+  <h1>Eu te mostro só o resultado. Você descobre de onde ele veio?</h1>
+  <div class="palco"><div class="carta larga" aria-hidden="true"><span class="op">Somar 7</span><span class="ex">3 → 10</span></div></div>
+  <p class="titulo">Exemplo: somar 7</p>
+  <p class="texto">Se o resultado é 10, o começo era 3. Então dá para voltar. Agora, decida para cinco cartas. Vale o primeiro palpite.</p>
+  <button class="btn" type="button" id="cComecar">Começar</button>
+  <p class="privacidade">Nada do que você digita é enviado. A sua aposta fica guardada só neste aparelho.</p>
+</section>
+
+<section class="s" data-ab="cartas" data-s="carta" hidden>
+  <div class="topo"><p class="olho" id="cOlho">CARTA 1 DE 5</p><button class="voltar" type="button">‹ Voltar</button></div>
+  <h1>Vendo só o resultado, dá para saber de onde ele veio?</h1>
+  <div class="palco"><div class="carta larga" id="cCarta"><span class="op" id="cOp"></span><span class="ex" id="cEx"></span></div></div>
+  <div class="botoes"><button class="btn" type="button" data-cl="da">Dá para voltar</button><button class="btn" type="button" data-cl="nao">Não dá</button></div>
+  <ol class="pontos" id="cPontos" aria-hidden="true"></ol>
+</section>
+
+<section class="s" data-ab="cartas" data-s="porque" hidden>
+  <div class="topo"><p class="olho">SUA APOSTA</p><button class="voltar" type="button">‹ Voltar</button></div>
+  <h1><label for="cWhy">Para você, quando é que não dá para voltar?</label></h1>
+  <textarea class="frase" id="cWhy" rows="3" maxlength="240" placeholder="Eu acho que…"></textarea>
+  <p class="dica">Escreva com as suas palavras, em uma frase. Não há resposta certa: vale o que você pensa.</p>
+  <button class="btn" type="button" id="cWhyBtn" disabled>Continuar</button>
+</section>
+
+<section class="s" data-ab="cartas" data-s="opcoes" hidden>
+  <div class="topo"><p class="olho">SUA APOSTA</p><button class="voltar" type="button">‹ Voltar</button></div>
+  <h1 id="cBetQ">Qual destas fica mais perto do que você pensou?</h1>
+  <div class="opcoes" id="cOpcoes" role="radiogroup" aria-labelledby="cBetQ"></div>
+  <button class="btn" type="button" id="cBetBtn" disabled>Guardar aposta</button>
+</section>
+
+<section class="s" data-ab="cartas" data-s="guardada" hidden>
+  <div class="topo"><p class="olho">SUA APOSTA</p><button class="voltar" type="button">‹ Voltar</button></div>
+  <h1>Aposta guardada no seu caderno.</h1>
+  <div class="resumo" id="cResumo"></div>
+  <p class="texto" style="margin-top:14px">No fim do percurso, ela volta para você. Agora, siga para o Rio.</p>
+  <div class="botoes"><button class="btn contorno" type="button" id="cRecomecar">Recomeçar</button><button class="btn" type="button" id="cRio">Ir para o Rio</button></div>
+</section>
+
+<div class="fila" data-ab="magica" id="fila" aria-hidden="true"></div>
 <div class="faixa" aria-hidden="true"></div>
 </main></body></html>

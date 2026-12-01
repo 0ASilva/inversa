@@ -2,7 +2,7 @@
    Visual do Canva (decisão 53): carta lilás, números com olhos soprados acima da faixa, botões no conteúdo,
    "‹ Voltar" no alto, sem o rodapé do app. Aposta: primeiro a frase livre, depois as opções (decisão 52).
    A aposta fica guardada no navegador deste aparelho (nada é enviado). */
-(()=>{'use strict';const $=id=>document.getElementById(id);
+(()=>{'use strict';if((window.INVERSA_ABERTURA||'magica')!=='magica')return;/* B e C têm scripts próprios (decisões 58 e 59) */const $=id=>document.getElementById(id);
 const NUMS=window.INVERSA_NUMEROS||{};
 const OPCOES=[
  {id:'desfez-ultima',texto:'Desfez as contas, começando pela última'},
