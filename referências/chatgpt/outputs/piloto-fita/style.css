@@ -27,3 +27,5 @@ header .brand,header>div{min-width:0}header .brand{gap:6px}
 #confetti i{position:absolute;left:-4px;top:-6px;width:8px;height:12px;border-radius:2px;opacity:0;animation:confetti 1.3s cubic-bezier(.15,.7,.35,1) forwards}
 @keyframes confetti{0%{opacity:1;transform:translate(0,0) rotate(0) scale(.6)}70%{opacity:1}100%{opacity:0;transform:translate(var(--dx),calc(var(--dy) + 70px)) rotate(var(--rot)) scale(1)}}
 @media(prefers-reduced-motion:reduce){#confetti{display:none}}
+/* Aceno à aposta da abertura (decisão 56) */
+.aceno-aposta{margin:10px auto 0;max-width:30em;padding:10px 14px;border-radius:14px;background:#681787;color:#fff;font-size:16px;font-weight:600;line-height:1.35;text-align:center}
