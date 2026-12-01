@@ -2,7 +2,7 @@
    Roteiro comum (06, seção 4); só a pergunta e a conta de volta são próprias de cada abertura. */
 const ABERTURAS={'ab-magica':{pergunta:r=>`Na mágica do começo, você pensou em ${num(r.numero)} e o app chegou a ${num(r.resultado)}. Depois de tudo o que fez, como você explica agora o que o app fez para descobrir o ${num(r.numero)}?`,ida:r=>[[num(r.numero),''],[num(r.numero*3),'× 3'],[num(r.resultado),'+ 7']],volta:r=>[[num(r.resultado),''],[num(r.resultado-7),'− 7'],[num(r.numero),'÷ 3']]}};
 function num(v){return String(Math.round(v*100)/100).replace('-','−').replace('.',',');}
-function leAposta(){for(const id in ABERTURAS){try{const r=JSON.parse(localStorage.getItem('inversa:caderno:'+id)||'null');if(r&&r.frase!=null&&r.apostaTexto)return Object.assign({id},r);}catch(e){}}return null;}
+function leAposta(){for(const id in ABERTURAS){try{const r=JSON.parse(localStorage.getItem('inversa:caderno:'+id)||'null');if(r&&typeof r==='object'&&r.frase!=null&&r.apostaTexto&&Number.isFinite(r.numero)&&Number.isFinite(r.resultado))return Object.assign({id},r);}catch(e){}}return null;}
 let aposta=leAposta();
 if(aposta)topics.push({name:'Sua aposta',aposta:true});
 let LAST=topics.length-1;
