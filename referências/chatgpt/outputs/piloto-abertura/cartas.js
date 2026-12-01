@@ -56,7 +56,7 @@ $('cWhy').addEventListener('input',()=>{$('cWhyBtn').disabled=!fraseOk();});
 $('cWhyBtn').onclick=()=>{if(!fraseOk())return;s.why=$('cWhy').value.trim().replace(/\s+/g,' ');montaOpcoes();mostra('opcoes');};
 $('cBetBtn').onclick=guardar;
 $('cRecomecar').onclick=()=>{apaga();t0=performance.now();novo();};
-$('cRio').onclick=()=>window.InverseLayout?.navigate(2);
+$('cRio').onclick=()=>window.inversaSeguir();
 document.querySelectorAll('.voltar').forEach(v=>v.onclick=()=>{const t=s.tela;
  if(t==='carta'){if(s.i>0){s.i--;carta(-1);refresh();}else mostra('regra');return;}
  if(t==='porque'){s.i=N-1;mostra('carta');carta(-1);return;}

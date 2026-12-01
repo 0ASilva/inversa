@@ -117,7 +117,7 @@ $('why').addEventListener('input',()=>{$('whyBtn').disabled=!fraseOk();});
 $('whyBtn').onclick=()=>{if(!fraseOk())return;s.why=$('why').value.trim().replace(/\s+/g,' ');montaOpcoes();mostra('bet');};
 $('betBtn').onclick=guardar;
 $('recomecar').onclick=()=>{apaga();t0=performance.now();novo();};/* Recomeçar apaga a aposta guardada (decisão 55) */
-$('rio').onclick=()=>window.InverseLayout?.navigate(2);
+$('rio').onclick=()=>window.inversaSeguir();
 document.querySelectorAll('.voltar').forEach(v=>v.onclick=()=>{if(s.busy)return;const t=s.tela;if(t==='reveal')limpaRevelacao();
  if(t==='ops'&&s.op>0){s.op--;contas();return;}
  const ant=ANT[t];mostra(ant);if(ant==='ops'){s.op=1;contas();}

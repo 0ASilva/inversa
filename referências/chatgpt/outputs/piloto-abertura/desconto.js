@@ -35,7 +35,7 @@ $('dWhy').addEventListener('input',()=>{$('dWhyBtn').disabled=!fraseOk();});
 $('dWhyBtn').onclick=guardar;
 $('dRevProx').onclick=()=>{resumo();mostra('guardada');};
 $('dRecomecar').onclick=()=>{apaga();t0=performance.now();novo();};
-$('dRio').onclick=()=>window.InverseLayout?.navigate(2);
+$('dRio').onclick=()=>window.inversaSeguir();
 document.querySelectorAll('.voltar').forEach(v=>v.onclick=()=>{const ant=ANT[s.tela];if(!ant)return;mostra(ant);if(ant==='resposta')contas(false);});
 window.InverseActivity={
  help:'Leia a frase sobre o preço do tênis e diga se ela é verdadeira ou falsa, sem fazer contas: vale o primeiro palpite. Depois, escreva em uma frase por que pensa assim. Só então o app mostra a resposta. A sua aposta volta para você no fim do percurso.',

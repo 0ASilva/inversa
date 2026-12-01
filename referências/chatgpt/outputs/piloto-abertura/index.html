@@ -3,12 +3,12 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#473366"><title>Inversão · Abertura: a mágica do número</title><link rel="icon" href="data:,">
 <!-- Fonte do visual do Canva em teste (pendência P12 em docs/07): se não carregar, fica a do aparelho. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&amp;display=swap" rel="stylesheet" data-externa>
-<link rel="stylesheet" href="style.css"><script src="success-audio.js" defer></script><script src="escolha.js" defer></script><script src="numeros.js" defer></script><script src="app.js" defer></script><script src="desconto.js" defer></script><script src="cartas.js" defer></script><link rel="stylesheet" href="layout.css"><link rel="stylesheet" href="abertura.css"><script src="icons.js" defer></script><script src="layout.js" defer></script></head>
+<link rel="stylesheet" href="style.css"><script src="success-audio.js" defer></script><script src="escolha.js" defer></script><script src="numeros.js" defer></script><script src="app.js" defer></script><script src="desconto.js" defer></script><script src="cartas.js" defer></script><script src="reverso.js" defer></script><script src="cifra.js" defer></script><link rel="stylesheet" href="layout.css"><link rel="stylesheet" href="abertura.css"><script src="icons.js" defer></script><script src="layout.js" defer></script></head>
 <body data-activity="1"><main class="app">
 <header class="layout-header"><button id="layout-menu" type="button" aria-label="Abrir etapas" title="Etapas"></button><p class="layout-author"><strong>Inversa</strong><span>Prof. André Silva - v.01</span></p><button id="help" type="button" aria-label="Ajuda" title="Ajuda"></button><button id="sound-toggle" type="button" aria-label="Silenciar som das comemorações" aria-pressed="true" title="Som"></button></header>
 
 <section class="s" data-ab="magica" data-s="think">
-  <div class="topo"><p class="olho">UMA MÁGICA</p></div>
+  <div class="topo"><p class="olho">UMA MÁGICA</p><p class="passo" data-passo></p></div>
   <h1>Pense em um número inteiro de 1 a 10.</h1>
   <div class="palco"><div class="carta" aria-hidden="true">?</div></div>
   <p class="titulo">Guarde o número em segredo</p>
@@ -64,13 +64,13 @@
   <div class="topo"><p class="olho">SUA APOSTA</p><button class="voltar" type="button">‹ Voltar</button></div>
   <h1>Aposta guardada no seu caderno.</h1>
   <div class="resumo" id="resumo"></div>
-  <p class="texto" style="margin-top:14px">No fim do percurso, ela volta para você. Agora, siga para o Rio.</p>
-  <div class="botoes"><button class="btn contorno" type="button" id="recomecar">Recomeçar</button><button class="btn" type="button" id="rio">Ir para o Rio</button></div>
+  <p class="texto" style="margin-top:14px">No fim do percurso, ela volta para você. <span data-seguir-texto>Agora, siga para o Rio.</span></p>
+  <div class="botoes"><button class="btn contorno" type="button" id="recomecar">Recomeçar</button><button class="btn" type="button" id="rio" data-seguir>Ir para o Rio</button></div>
 </section>
 
 <!-- Abertura B: desconto de 20% (ab-desconto). Ficha em docs/06; decisão 58. -->
 <section class="s" data-ab="desconto" data-s="caso" hidden>
-  <div class="topo"><p class="olho">UM DESCONTO</p></div>
+  <div class="topo"><p class="olho">UM DESCONTO</p><p class="passo" data-passo></p></div>
   <h1>Na promoção, com 20% de desconto, o tênis sai por R$ 80.</h1>
   <div class="palco"><div class="carta etiqueta" aria-hidden="true"><span class="selo">−20%</span><span class="preco">R$ 80</span></div></div>
   <p class="titulo">“Para achar o preço sem desconto, basta somar 20% aos R$ 80.”</p>
@@ -104,13 +104,13 @@
   <h1>Aposta guardada no seu caderno.</h1>
   <div class="resumo" id="dResumo"></div>
   <p class="levar"><strong>Uma pergunta para levar:</strong> se somar 20% não desfaz o desconto de 20%, que conta desfaz?</p>
-  <p class="texto">No fim do percurso, ela volta para você. Agora, siga para o Rio.</p>
-  <div class="botoes"><button class="btn contorno" type="button" id="dRecomecar">Recomeçar</button><button class="btn" type="button" id="dRio">Ir para o Rio</button></div>
+  <p class="texto">No fim do percurso, ela volta para você. <span data-seguir-texto>Agora, siga para o Rio.</span></p>
+  <div class="botoes"><button class="btn contorno" type="button" id="dRecomecar">Recomeçar</button><button class="btn" type="button" id="dRio" data-seguir>Ir para o Rio</button></div>
 </section>
 
 <!-- Abertura C: dá para voltar? (ab-cartas). Ficha em docs/06; decisão 59. -->
 <section class="s" data-ab="cartas" data-s="regra" hidden>
-  <div class="topo"><p class="olho">DÁ PARA VOLTAR?</p></div>
+  <div class="topo"><p class="olho">DÁ PARA VOLTAR?</p><p class="passo" data-passo></p></div>
   <h1>Eu te mostro só o resultado. Você descobre de onde ele veio?</h1>
   <div class="palco"><div class="carta larga" aria-hidden="true"><span class="op">Somar 7</span><span class="ex">3 → 10</span></div></div>
   <p class="titulo">Exemplo: somar 7</p>
@@ -146,8 +146,58 @@
   <div class="topo"><p class="olho">SUA APOSTA</p><button class="voltar" type="button">‹ Voltar</button></div>
   <h1>Aposta guardada no seu caderno.</h1>
   <div class="resumo" id="cResumo"></div>
-  <p class="texto" style="margin-top:14px">No fim do percurso, ela volta para você. Agora, siga para o Rio.</p>
-  <div class="botoes"><button class="btn contorno" type="button" id="cRecomecar">Recomeçar</button><button class="btn" type="button" id="cRio">Ir para o Rio</button></div>
+  <p class="texto" style="margin-top:14px">No fim do percurso, ela volta para você. <span data-seguir-texto>Agora, siga para o Rio.</span></p>
+  <div class="botoes"><button class="btn contorno" type="button" id="cRecomecar">Recomeçar</button><button class="btn" type="button" id="cRio" data-seguir>Ir para o Rio</button></div>
+</section>
+
+<!-- Abertura X: Reverso (memória do caminho de volta), criada pelo professor no ChatGPT; visual do Inversa (decisão 60). -->
+<section class="s" data-ab="reverso" data-s="jogo" hidden>
+  <div class="topo"><p class="olho">REVERSO</p><p class="passo" data-passo></p></div>
+  <h1 id="xTitulo">Observe o caminho.</h1>
+  <p class="texto" id="xSub">Quatro luzes. Uma sequência. O caminho de volta.</p>
+  <div class="x-palco"><div class="x-grade" id="xGrade" aria-label="Oito círculos numerados"></div></div>
+  <div class="x-conta" id="xConta"><div class="x-dig" id="xIda"></div><div class="x-barra" id="xBarra"></div><div class="x-dig" id="xVolta"></div><div class="x-resp" id="xResp"></div></div>
+  <p class="x-fb" id="xFb" role="status" aria-live="polite"></p>
+  <div class="botoes"><button class="btn" type="button" id="xConferir" hidden>Conferir</button><button class="btn contorno" type="button" id="xOutra" hidden>Outra sequência</button><button class="btn" type="button" id="xSeguir" data-seguir hidden>Ir para o Rio</button></div>
+  <div class="x-rodape"><button class="x-link" type="button" id="xPular">Pular demonstração</button><span class="x-pontos" id="xPontos" aria-hidden="true"><i></i><i></i><i></i><i></i></span><select id="xRitmo" aria-label="Velocidade da próxima rodada"><option value="560">Ritmo normal</option><option value="820">Mais devagar</option><option value="380">Mais rápido</option></select></div>
+</section>
+<canvas class="x-fx" id="xFx" data-ab="reverso" aria-hidden="true"></canvas>
+<div class="x-vez" id="xVez" data-ab="reverso" aria-hidden="true">Sua vez</div>
+
+<!-- Abertura Y: Roda de cifra, criada pelo professor no ChatGPT; visual do Inversa (decisão 60). -->
+<section class="s" data-ab="cifra" data-s="roda" hidden>
+  <div class="topo"><p class="olho">RODA DE CIFRA</p><p class="passo" data-passo></p></div>
+  <h1>Gire a roda até o símbolo procurado ficar na janela amarela.</h1>
+  <p class="texto">Depois toque no centro para registrá-lo. Repita na ordem da mensagem.</p>
+  <div class="y-modos" role="radiogroup" aria-label="O que o toque registra"><button role="radio" type="button" id="yDec" aria-checked="true">Decodificar</button><button role="radio" type="button" id="yEnc" aria-checked="false">Codificar</button></div>
+  <svg class="y-roda" id="yRoda" viewBox="0 -20 400 420">
+    <g id="yRot" tabindex="0" role="slider" aria-label="Roda: use as setas para girar e Enter para registrar" aria-valuemin="0" aria-valuemax="25"></g>
+    <path id="yJanela" fill="#f4b223" fill-opacity=".3" stroke="#f4b223" stroke-width="3" pointer-events="none"></path>
+    <path d="M188 -16 L212 -16 L200 4 Z" fill="#f4b223" stroke="#111" stroke-width="1.5"></path>
+    <g id="yHub" role="button" tabindex="0" aria-label="Registrar letra">
+      <circle cx="200" cy="200" r="92"></circle>
+      <text class="y-hubT" x="200" y="198">Registrar</text>
+      <text class="y-hubT" x="200" y="220" id="yHubT2">letra</text>
+      <text class="y-hubS" x="200" y="248">toque aqui</text>
+    </g>
+  </svg>
+  <div class="y-girar"><button class="btn contorno" type="button" id="yAnti" aria-label="Girar no sentido anti-horário">↺</button><span id="yAgora" aria-live="polite"></span><button class="btn contorno" type="button" id="yHor" aria-label="Girar no sentido horário">↻</button></div>
+  <div class="y-cartao">
+    <h2 id="yTarefaT">Mensagem recebida</h2><div id="yTarefa" class="y-seq"></div>
+    <h2 id="ySaidaT">Você decifrou</h2><div id="ySaida" class="y-seq y-saida"></div>
+    <p id="yFb" class="y-fb" aria-live="polite"></p>
+    <div class="y-acoes"><button type="button" id="yApagar">Apagar último</button><button type="button" id="yLimpar">Limpar</button><button type="button" id="yNova">Nova mensagem</button></div>
+  </div>
+  <details class="y-det"><summary>Usar outra mensagem</summary>
+    <label for="yPropria" id="yPropriaL">Cole uma sequência recebida, com números de 1 a 26 separados por ponto e vírgula</label>
+    <div class="y-inl"><input id="yPropria" autocomplete="off" placeholder="7;19;8;1"><button type="button" id="yUsar">Usar</button></div>
+    <p id="yErro" class="y-erro" aria-live="polite"></p></details>
+  <details class="y-det"><summary>Para o professor: chave da roda</summary>
+    <label for="yChave">Deslocamento entre as coroas (1 a 25)</label>
+    <div class="y-inl"><input id="yChave" type="number" min="1" max="25" inputmode="numeric"><button type="button" id="yAplicar">Aplicar</button></div>
+    <p class="dica">Com a chave k, a letra na posição i (A = 0, B = 1, …) fica alinhada ao número ((i + k) mod 26) + 1. Para colegas trocarem mensagens, todos precisam da mesma chave.</p></details>
+  <button class="btn" type="button" id="ySeguir" data-seguir>Ir para o Rio</button>
+  <p class="y-sr" id="ySr" aria-live="assertive"></p>
 </section>
 
 <div class="fila" data-ab="magica" id="fila" aria-hidden="true"></div>
